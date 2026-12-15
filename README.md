@@ -8,7 +8,7 @@ Built for the CoinGecko hackathon — track **Analytics, Data & Media**.
 
 > Charting and analysis software. Not financial advice.
 
-- **Live demo:** [tradingproof-open.vercel.app](https://tradingproof-open.vercel.app)
+- **Live demo:** [open.tradingproof.ai](https://open.tradingproof.ai)
 - **License:** Apache-2.0 with a required visible attribution (see [License and attribution](#license-and-attribution))
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FJONNAUAE%2Ftradingproof-open&project-name=tradingproof-open&repository-name=tradingproof-open&env=COINGECKO_API_KEY&envDescription=CoinGecko%20API%20key%20(server%20only)&envLink=https%3A%2F%2Fwww.coingecko.com%2Fen%2Fapi)
