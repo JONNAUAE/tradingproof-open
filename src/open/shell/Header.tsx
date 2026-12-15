@@ -40,8 +40,8 @@ const CSS = `${BASE_CSS}
 .tpo-hd-cg img{display:block;height:17px;width:auto}
 .tpo-hd-cg .tpo-hd-cg-mark{height:20px;width:20px}
 .tpo-hd-sep{width:1px;align-self:stretch;background:var(--nx-glass-border);margin:0 4px;flex-shrink:0}
-@media (max-width:1599px){.tpo-hd-name{display:none}}
-@media (max-width:1279px){.tpo-hd-cg-by{display:none}}
+@media (max-width:1599px){.tpo-hd-name{display:none}.tpo-hd-ic .tpo-hd-code{display:none}.tpo-hd-cg{padding:0 4px}}
+@media (max-width:1439px){.tpo-hd-cg-by{display:none}}
 @media (max-width:767px){
   .tpo-hd{min-height:44px;padding-left:max(2px,env(safe-area-inset-left))}
   .tpo-hd-brand{padding:0 2px}
@@ -64,7 +64,7 @@ export interface HeaderProps {
   children?: ReactNode
 }
 
-/** «Data by CoinGecko» with the official wordmark of the current theme (the gecko alone when `markOnly`). */
+/** «Data by CoinGecko API» with the official logo of the current theme (the gecko alone when `markOnly`). */
 function CoinGeckoLogo({ isLight, markOnly }: { isLight: boolean; markOnly?: boolean }) {
   if (markOnly) {
     // eslint-disable-next-line @next/next/no-img-element
@@ -73,7 +73,7 @@ function CoinGeckoLogo({ isLight, markOnly }: { isLight: boolean; markOnly?: boo
   return (
     // Inline size: the phone menu row renders outside the header's <style> (toolbar portal).
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={isLight ? '/brand/coingecko-wordmark-light.png' : '/brand/coingecko-wordmark-dark.png'} alt="CoinGecko" height={17} style={{ height: 17, width: 'auto', display: 'block' }} />
+    <img src={isLight ? '/brand/coingecko-api-light.png' : '/brand/coingecko-api-dark.png'} alt="CoinGecko API" height={17} style={{ height: 17, width: 'auto', display: 'block' }} />
   )
 }
 

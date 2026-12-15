@@ -99,3 +99,6 @@
 
 /* Phone: the folded object-tree button sits above the range row instead of on top of 3Y / 5Y. */
 @media (max-width: 767px) { [data-nx-tree-open] { bottom: 76px !important; } }
+
+/* Below 1440 px the one bar keeps price, buys % and delta; the US$ cell hides so the bar stays one row. */
+@media (max-width: 1439px) { .tpo-hd [data-of2-usd] { display: none !important; } }
