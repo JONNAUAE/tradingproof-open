@@ -284,7 +284,7 @@ export default function CodePanel({ bridge = chartFormulaBridge, mcpUrl }: CodeP
   const labelId = `${uid}-formula`
 
   return (
-    <div className="h-full overflow-y-auto overscroll-contain">
+    <div>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-3 p-3 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         {/* ── Header + editor ─────────────────────────── */}
         <div className="grid min-w-0 grid-cols-1 gap-3" ref={editorRef}>

@@ -91,7 +91,7 @@ const CSS = `${BASE_CSS}
   /* The fundamentals set the row height; the news list scrolls inside it (no dead space under either column). */
   .tpo-cn-col--news{position:relative}
   .tpo-cn-nwrap{position:absolute;inset:0}
-  .tpo-cn-nlist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .tpo-cn-nlist{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}
 }
 .tpo-cn-hd{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;border-bottom:1px solid var(--nx-glass-border);flex-wrap:wrap}
 .tpo-cn-logo{width:22px;height:22px;border-radius:50%;flex-shrink:0;background:var(--nx-glass-bg)}
