@@ -1,0 +1,402 @@
+{
+  "section": {
+    "title": "Order flow",
+    "expand": "Expandir order flow",
+    "collapse": "Contraer order flow",
+    "enable": "Activar {name}",
+    "disable": "Desactivar {name}",
+    "settings": "Ajustes de {name}",
+    "closeSettings": "Cerrar ajustes",
+    "locked": "Requiere {tier}",
+    "unavailable": "No disponible en este mercado",
+    "tier": {
+      "free": "Free",
+      "pro": "Pro",
+      "quant": "Quant"
+    }
+  },
+  "vpNodes": {
+    "hvn": "HVN",
+    "lvn": "LVN",
+    "dataWindow": "Nodos de volumen",
+    "alertTitle": "Alerta en nodo {kind}",
+    "alertLabel": "Nodo {kind}",
+    "crossAbove": "Se dispara al cruzar por encima de {price}",
+    "crossBelow": "Se dispara al cruzar por debajo de {price}",
+    "createAlert": "Crear alerta",
+    "cancel": "Cancelar",
+    "param": {
+      "nodes": "Nodos HVN/LVN",
+      "hvnPct": "Umbral HVN",
+      "lvnPct": "Umbral LVN",
+      "maxNodes": "Máx. nodos",
+      "style": "Estilo de nodo",
+      "labels": "Etiquetas de nodo",
+      "extend": "Extender nodos",
+      "optLines": "Líneas",
+      "optBands": "Bandas",
+      "optProfile": "Perfil",
+      "optRight": "A la derecha"
+    }
+  },
+  "sdvp": {
+    "supply": "OFERTA",
+    "demand": "DEMANDA",
+    "dataWindow": "Perfil oferta/demanda",
+    "sentiment": "Sentimiento",
+    "bullish": "compradores",
+    "bearish": "vendedores",
+    "neutral": "neutral",
+    "estimated": "estimado",
+    "alertTitle": "Alerta en zona {zone}",
+    "alertLabel": "Zona {zone}",
+    "crossAbove": "Se dispara al cruzar por encima de {price}",
+    "crossBelow": "Se dispara al cruzar por debajo de {price}",
+    "createAlert": "Crear alerta",
+    "openSettings": "Ajustes",
+    "cancel": "Cancelar",
+    "param": {
+      "mode": "Alcance",
+      "lookback": "Ventana",
+      "rows": "Filas",
+      "valueArea": "Área de valor",
+      "threshold": "Umbral O/D",
+      "source": "Fuente de volumen",
+      "composition": "Composición",
+      "placement": "Posición",
+      "profileWidth": "Ancho del perfil",
+      "opacity": "Opacidad",
+      "showZones": "Mostrar zonas",
+      "showProfile": "Mostrar perfil",
+      "showPoc": "Mostrar POC / VA",
+      "optVisible": "Visible",
+      "optRolling": "Móvil",
+      "optSession": "Sesión",
+      "optPolarity": "Polaridad de vela",
+      "optTickRule": "Regla de tick",
+      "optPressure": "Presión compra/venta",
+      "optTotal": "Total",
+      "optUpDown": "Compra/venta",
+      "optSentiment": "Sentimiento",
+      "optRight": "Derecha",
+      "optLeft": "Izquierda"
+    }
+  },
+  "tpo": {
+    "dataWindow": "Market Profile",
+    "poc": "POC (tiempo)",
+    "valueArea": "Área de valor",
+    "initialBalance": "Balance inicial",
+    "singlePrints": "Impresiones únicas",
+    "needsIntraday": "usa una temporalidad intradía",
+    "ibShort": "BI",
+    "alertTitle": "Alerta en {level}",
+    "alertLabel": "{level}",
+    "crossAbove": "Se dispara al cruzar por encima de {price}",
+    "crossBelow": "Se dispara al cruzar por debajo de {price}",
+    "createAlert": "Crear alerta",
+    "openSettings": "Ajustes",
+    "cancel": "Cancelar",
+    "level": {
+      "poc": "POC",
+      "vah": "VAH",
+      "val": "VAL",
+      "ib_high": "BI alto",
+      "ib_low": "BI bajo"
+    },
+    "param": {
+      "block": "Tamaño de bloque",
+      "session": "Sesión",
+      "customStart": "Inicio custom (h UTC)",
+      "customEnd": "Fin custom (h UTC)",
+      "rows": "Filas",
+      "valueArea": "Área de valor",
+      "ibBlocks": "Bloques de BI",
+      "band": "Banda de alerta",
+      "layout": "Vista",
+      "showIb": "Mostrar balance inicial",
+      "showSinglePrints": "Mostrar impresiones únicas",
+      "showPoc": "Mostrar POC / VA",
+      "opacity": "Opacidad",
+      "optUtcDay": "Día UTC",
+      "optAsia": "Asia",
+      "optLondon": "Londres",
+      "optNewYork": "Nueva York",
+      "optCustom": "Personalizada",
+      "optValueArea": "Área de valor",
+      "optInitialBalance": "Balance inicial",
+      "optBlocks": "Bloques",
+      "optLetters": "Letras"
+    }
+  },
+  "levelFlip": {
+    "dataWindow": "Cambio de nivel",
+    "support": "Soporte",
+    "resistance": "Resistencia",
+    "price": "Precio",
+    "addLine": "Doble clic para trazar una línea aquí",
+    "state": {
+      "active": "Activo",
+      "broken": "Roto",
+      "retest": "Retest",
+      "confirmed": "Confirmado"
+    },
+    "param": {
+      "tolerancePct": "Tolerancia de clúster",
+      "pivotArm": "Brazo del pivote",
+      "lookback": "Historial",
+      "minBreakPct": "Ruptura mínima",
+      "minBreakVolume": "Volumen mínimo de ruptura ×",
+      "maxPullback": "Barras máx. de pullback",
+      "confirmBars": "Barras de confirmación",
+      "maxLevels": "Niveles máx.",
+      "showMarkers": "Mostrar marcadores de flip",
+      "showPills": "Mostrar etiquetas del eje",
+      "opacity": "Opacidad"
+    }
+  },
+  "liquidations": {
+    "title": "Liquidaciones",
+    "chipLabel": "LIQ",
+    "settingsLabel": "Ajustes de liquidaciones",
+    "dataWindow": "Liquidaciones",
+    "shortLiq": "Short liquidado",
+    "longLiq": "Long liquidado",
+    "atLeast": "≥ {amount}",
+    "events": "{count} eventos",
+    "range": "Rango",
+    "floorNote": "Piso observado — Binance limita forceOrder a 1 evento/s",
+    "settings": {
+      "showShorts": "Mostrar shorts",
+      "showLongs": "Mostrar longs",
+      "minMode": "Umbral mínimo",
+      "minAuto": "Auto (p75)",
+      "minUsd": "USD manual",
+      "minUsdValue": "Mínimo (USD)",
+      "style": "Estilo",
+      "styleCircle": "Círculo",
+      "styleMarks": "Marcas",
+      "showRange": "Rango de precio",
+      "opacity": "Opacidad",
+      "reset": "Restablecer valores"
+    }
+  },
+  "footprintStyle": {
+    "title": "Footprint",
+    "chipLabel": "FOOTPRINT",
+    "settingsLabel": "Ajustes de footprint",
+    "hint": "Acerca el zoom para revelar la matriz bid/ask",
+    "settings": {
+      "autoTransform": "Auto-transformar por zoom",
+      "threshold": "Umbral de la matriz (px)",
+      "imbalance": "Ratio de imbalance",
+      "minVol": "Volumen mínimo de celda",
+      "showNumbers": "Mostrar números",
+      "compactNumbers": "Números compactos",
+      "showDeltaRow": "Fila de delta",
+      "stackedBorder": "Bordes de celda",
+      "absorptionMarker": "Marca de absorción",
+      "pocBorder": "POC de la vela",
+      "reset": "Restablecer valores"
+    }
+  },
+  "tradeBubbles": {
+    "title": "Burbujas de trades",
+    "chipLabel": "TAPE",
+    "settingsLabel": "Ajustes de burbujas de trades",
+    "buy": "Compra a mercado",
+    "sell": "Venta a mercado",
+    "trades": "{count} trades",
+    "floorNote": "Piso observado del tape (USD-M Perp) — no es todo el mercado.",
+    "settings": {
+      "showBuy": "Mostrar compras",
+      "showSell": "Mostrar ventas",
+      "minMode": "Umbral mínimo",
+      "minAuto": "Auto (p75)",
+      "minUsd": "USD manual",
+      "minUsdValue": "Mínimo (USD)",
+      "scale": "Escala del radio",
+      "scaleSqrt": "Raíz (área ∝ vol)",
+      "scaleLog": "Logarítmica",
+      "showLabels": "Números dentro",
+      "snapToCandle": "Ajustar a la vela",
+      "opacity": "Opacidad",
+      "reset": "Restablecer valores"
+    },
+    "actions": {
+      "arm": "Alerta ballena",
+      "backtest": "Backtest",
+      "armOk": "Alerta ballena armada.",
+      "armDup": "Ya tienes esta alerta armada.",
+      "armLimit": "Límite de alertas alcanzado (mejora tu plan).",
+      "armFail": "No se pudo armar la alerta.",
+      "btOk": "Backtest: {fires} disparos en 30 días.",
+      "btBusy": "Backtest en curso, intenta en un momento.",
+      "btPlan": "El backtest requiere plan Pro.",
+      "btFail": "No se pudo correr el backtest.",
+      "btNoCoverage": "Sin historia de tape para backtestear — los trades grandes son una señal solo hacia adelante (tape capturado desde que se activó la función).",
+      "offline": "Sin conexión. Intenta de nuevo."
+    }
+  },
+  "sweeps": {
+    "title": "Sweeps <400 ms",
+    "chipLabel": "SWP",
+    "settingsLabel": "Ajustes de sweeps",
+    "buy": "Sweep comprador",
+    "sell": "Sweep vendedor",
+    "levels": "{count} niveles",
+    "trades": "{count} trades",
+    "speed": "{ms} ms",
+    "floorNote": "Piso observado del tape (USD-M Perp) — no todo el mercado.",
+    "settings": {
+      "showBuy": "Mostrar sweeps compradores",
+      "showSell": "Mostrar sweeps vendedores",
+      "minMode": "Umbral mínimo",
+      "minAuto": "Auto (piso del servidor)",
+      "minUsd": "USD manual",
+      "minUsdValue": "Mínimo (USD)",
+      "minLevels": "Niveles mínimos",
+      "window": "Ventana",
+      "windowValue": "{ms} ms (servidor)",
+      "showLabels": "Etiquetas (SWP · ∑n)",
+      "opacity": "Opacidad",
+      "reset": "Restablecer valores"
+    },
+    "actions": {
+      "arm": "Alerta de sweep",
+      "backtest": "Backtest",
+      "armOk": "Alerta de sweep armada.",
+      "armDup": "Ya tienes esta alerta armada.",
+      "armLimit": "Límite de alertas alcanzado (mejora tu plan).",
+      "armFail": "No se pudo armar la alerta.",
+      "btNoCoverage": "Sin historia de tape para backtestear — los sweeps son una señal solo hacia adelante (tape capturado desde que se activó la función).",
+      "offline": "Sin conexión. Intenta de nuevo."
+    }
+  },
+  "stopRun": {
+    "title": "Stop-runs",
+    "chipLabel": "STP",
+    "settingsLabel": "Ajustes de stop-runs",
+    "buy": "Stop-run comprador",
+    "sell": "Stop-run vendedor",
+    "bins": "{count} bins",
+    "trades": "{count} trades",
+    "speed": "{ms} ms",
+    "liq": "LIQ {amount} · {count} liqs",
+    "liqNone": "Sin liquidaciones observadas (piso — no cero)",
+    "reclaim": "POC reclamado (reversión)",
+    "continuation": "Continuación",
+    "floorNote": "Piso observado del tape (USD-M Perp) — no todo el mercado.",
+    "settings": {
+      "showSell": "Mostrar vendedores (cacería de longs)",
+      "showBuy": "Mostrar compradores (cacería de shorts)",
+      "minMode": "Umbral mínimo",
+      "minAuto": "Auto (piso del servidor)",
+      "minUsd": "USD manual",
+      "minUsdValue": "Mínimo (USD)",
+      "minRangeBins": "Bins mínimos barridos",
+      "requireLiq": "Requiere liquidaciones reales",
+      "window": "Ventana",
+      "windowValue": "Vela 1m (servidor)",
+      "showLabels": "Etiquetas (STP · ∑n)",
+      "opacity": "Opacidad",
+      "reset": "Restablecer valores"
+    },
+    "actions": {
+      "arm": "Alerta de stop-run",
+      "backtest": "Backtest",
+      "armOk": "Alerta de stop-run armada.",
+      "armDup": "Ya tienes esta alerta armada.",
+      "armLimit": "Límite de alertas alcanzado (mejora tu plan).",
+      "armFail": "No se pudo armar la alerta.",
+      "btOk": "Backtest: {fires} stop-runs en {days}d · cobertura liq {cov}%.",
+      "btBusy": "Servidor ocupado con backtests — intenta en un momento.",
+      "btPlan": "El backtest requiere plan Pro.",
+      "btFail": "No se pudo correr el backtest.",
+      "offline": "Sin conexión. Intenta de nuevo."
+    }
+  },
+  "clusterMagnifier": {
+    "title": "Lupa de clusters",
+    "chipLabel": "LUPA",
+    "off": "off",
+    "settingsLabel": "Ajustes de la lupa",
+    "enabled": "Lupa activa (Alt+M)",
+    "radius": "Radio (velas)",
+    "mode": "Dato",
+    "mode_bidask": "Bid × Ask",
+    "mode_delta": "Delta",
+    "mode_volume": "Volumen",
+    "imbalance": "Ratio de imbalance",
+    "showNumbers": "Mostrar números",
+    "columnWidth": "Ancho de columna (px)",
+    "reset": "Restablecer valores",
+    "hint": "Muestra el bid/ask interno de las velas bajo el cursor sin cambiar el modo del chart. El dato es perpetuo USD-M; las velas del chart pueden ser spot."
+  },
+  "deltaCandles": {
+    "label": "Velas de delta (footprint real)",
+    "hint": "Compras − ventas reales de cada vela, del footprint. En el CVD: suma acumulada desde su ancla. Sin mechas: el footprint guardado no tiene el orden de los trades dentro de la vela."
+  },
+  "of2Door": {
+    "title": "Capas clásicas del footprint",
+    "subtitle": "Plan Pro o superior · cripto de Binance",
+    "onCount": "{count, plural, one {# encendida} other {# encendidas}}",
+    "dotLabel": "{count, plural, one {# capa clásica encendida} other {# capas clásicas encendidas}}",
+    "footprintWhere": "Tipo de gráfico · 1m, 5m, 15m y 1h",
+    "lensWhere": "Solo BTC, ETH y SOL · hasta 1D"
+  },
+  "of2Indicators": {
+    "section": "Order flow",
+    "soon": "Pronto",
+    "helpFor": "Cómo se calcula y cómo leer {name}",
+    "formula": "Fórmula:",
+    "reading": "Lectura:",
+    "items": {
+      "of_delta": {
+        "name": "Diferencia (delta real)",
+        "short": "Compras − ventas agresivas de cada vela",
+        "formula": "Volumen comprado a mercado − volumen vendido a mercado en la vela, sumando las operaciones reales.",
+        "reading": "Barras sobre cero: en esa vela pesaron más las compras agresivas; bajo cero, las ventas. Una vela que sube con diferencia negativa muestra que el precio avanzó contra el flujo."
+      },
+      "of_cvd": {
+        "name": "Acumulado (CVD real)",
+        "short": "Suma de la diferencia, por sesión o continua",
+        "formula": "Suma de la diferencia vela a vela. Por sesión vuelve a cero a las 00:00 UTC (con temporalidad de 1 día o más no se reinicia); continua suma desde la primera vela con datos. Si falta una vela, la línea se corta hasta el próximo reinicio.",
+        "reading": "Línea que sube: las compras agresivas dominan el período; que baja: las ventas. Si el precio marca un máximo nuevo y el acumulado no, el avance llegó con menos compras agresivas."
+      },
+      "of_volume": {
+        "name": "Volumen comprador y vendedor",
+        "short": "Compras y ventas agresivas de cada vela",
+        "formula": "Dos líneas: volumen comprado a mercado (verde) y vendido a mercado (rojo) en cada vela, de las operaciones reales.",
+        "reading": "Muestra quién participó y cuánto. Si las dos líneas crecen juntas hay mucha actividad de ambos lados; si se separan, un lado domina."
+      },
+      "of_ratio": {
+        "name": "Razón comprador/vendedor",
+        "short": "Compras ÷ ventas de cada vela",
+        "formula": "Volumen comprado a mercado ÷ volumen vendido a mercado en la vela. Queda vacío si en la vela no hubo ventas (la división no tiene sentido).",
+        "reading": "Sobre 1: más compras que ventas agresivas (2 = el doble). Bajo 1: más ventas (0,5 = la mitad de compras que de ventas)."
+      },
+      "of_poc": {
+        "name": "Punto de más volumen",
+        "short": "De cada vela y de la sesión en curso",
+        "formula": "El escalón de precio con más volumen operado: un punto por vela y una línea con el de la sesión (día UTC) acumulado hasta cada vela, sin mirar velas futuras. El precio es el borde inferior del escalón.",
+        "reading": "Es el precio que el mercado más aceptó. El precio suele volver a él; alejarse con volumen indica que el mercado busca otro valor."
+      },
+      "of_value_area": {
+        "name": "Techo y piso de valor",
+        "short": "Zona de valor (70 %) por vela y de la sesión",
+        "formula": "Desde el punto de más volumen se suman escalones vecinos, el de más volumen primero, hasta juntar el 70 % del volumen (ajustable): el escalón más alto es el techo y el más bajo, el piso. Por vela y de la sesión (día UTC) en curso.",
+        "reading": "Dentro de la zona, el mercado opera en equilibrio. Un cierre fuera del techo o del piso muestra que el precio salió del rango aceptado; volver adentro, que lo rechazó."
+      },
+      "of_stacked_imbalance": {
+        "name": "Desequilibrios apilados",
+        "short": "Zonas de 3+ desequilibrios seguidos",
+        "formula": "Desequilibrio: en un escalón, las compras son ≥ 3 veces las ventas del escalón de abajo (o las ventas ≥ 3 veces las compras del de arriba). Con 3 o más seguidos del mismo lado se marca una zona que sigue a la derecha hasta que una vela posterior cierra del otro lado.",
+        "reading": "Zona verde: un lado comprador agresivo dejó su huella en esos precios; zona roja: uno vendedor. Mientras ninguna vela la cierre en contra, la zona sigue a la vista."
+      }
+    }
+  },
+  "of2Backtest": {
+    "noHistory": "Todavía no hay historia de order flow de este par para ese período, así que no se puede probar con historia."
+  }
+}

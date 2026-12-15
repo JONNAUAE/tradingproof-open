@@ -1,0 +1,21 @@
+/* TradingProof Open — toolbar entries of features Open does not ship (they need an account, a private
+   backend, or a panel this app does not mount). Hidden here so the chart components stay unchanged. */
+[data-ui="top.ai"],
+[data-ui="top.alert"],
+[data-ui="top.strategy"],
+[data-ui="top.multichart"],
+[data-ui="top.layouts"],
+[data-ui="top.composites"],
+[data-ui="top.replay"],
+[data-ui="top.account"],
+[data-ui="top.brand.tour"],
+[data-ui="top.brand.help"],
+/* Phone «⋯» menu: the same features, plus links to TradingProof pages that are not part of Open. */
+[data-ui="menu.strategy"],
+[data-ui="menu.backtest"],
+[data-ui="menu.alerts"],
+[data-ui="menu.orderBook"],
+[data-ui="menu.ai"],
+[data-ui="menu.views"] {
+  display: none !important;
+}

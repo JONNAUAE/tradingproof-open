@@ -1,0 +1,38 @@
+{
+  "brand": "TradingProof Open",
+  "loading": "Loading chart…",
+  "panel": {
+    "label": "Side panel",
+    "show": "Show side panel",
+    "hide": "Hide side panel",
+    "close": "Close panel",
+    "empty": "Side panel"
+  },
+  "dock": {
+    "label": "Bottom dock",
+    "show": "Show dock",
+    "hide": "Hide dock",
+    "empty": "Dock"
+  },
+  "boot": {
+    "failedTitle": "Could not load the market list",
+    "failedBody": "CoinGecko did not answer, so there is no asset to open yet. This usually clears in seconds.",
+    "failedBodyRateLimited": "This deployment reached its CoinGecko requests per minute. It frees up within a minute.",
+    "failedBodyOffline": "You seem to be offline. It retries when the connection is back.",
+    "failedBodyNoKey": "This deployment has no COINGECKO_API_KEY, and the public CoinGecko API allows only a few requests a minute. On your own deployment, set a key.",
+    "retry": "Retry",
+    "autoRetry": "Retrying by itself every {seconds} s.",
+    "linkFailed": "The asset in this link could not be opened. Opening the first trending token instead.",
+    "dismiss": "Dismiss"
+  },
+  "venue": {
+    "onchain": "{network} · on-chain",
+    "coin": "CoinGecko · aggregated price"
+  },
+  "chartNotice": {
+    "unavailable": "CoinGecko has no price history for this asset right now (a very new token or a rate limit).",
+    "oneCandle": "This asset has a single candle so far: the chart draws from the second one.",
+    "serverError": "This app's server did not return the candles. It retries by itself every few seconds.",
+    "retryNow": "Retry now"
+  }
+}

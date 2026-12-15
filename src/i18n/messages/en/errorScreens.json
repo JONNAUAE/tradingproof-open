@@ -1,0 +1,40 @@
+{
+  "shield": {
+    "asyncTitle": "Async error (ignored)",
+    "renderTitle": "Chart render error",
+    "reload": "Reload chart",
+    "dismiss": "Dismiss",
+    "unknownRender": "Unknown render error",
+    "unknownWindow": "Unknown window error",
+    "unhandledRejection": "Unhandled promise rejection"
+  },
+  "app": {
+    "title": "Something went wrong",
+    "fallback": "An unexpected error occurred",
+    "retry": "Try Again",
+    "reload": "Reload Page"
+  },
+  "chart": {
+    "title": "Chart Error",
+    "fallback": "The chart encountered an error",
+    "reload": "Reload Chart",
+    "home": "Go to Home"
+  },
+  "details": {
+    "show": "Show technical details",
+    "hide": "Hide technical details",
+    "errorId": "Error ID:"
+  },
+  "region": {
+    "title": "Not available in your region",
+    "body": "Because of international sanctions rules, TradingProof is not available in your country or region.",
+    "contact": "Think this is a mistake? Write to us at"
+  },
+  "chartBoundary": {
+    "title": "Chart render error",
+    "unknown": "Unknown error in the chart engine",
+    "hint": "The last frame stays visible underneath. Press Reset to remount the chart.",
+    "reset": "Reset",
+    "dismiss": "Dismiss"
+  }
+}

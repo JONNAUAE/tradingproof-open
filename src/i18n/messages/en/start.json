@@ -1,0 +1,52 @@
+{
+  "title": "Which market do you want to see?",
+  "subtitle": "Pick a market, then the asset: the chart powers on with it.",
+  "markets": {
+    "crypto": "Crypto",
+    "commodity": "Commodities",
+    "index": "Nasdaq & indices",
+    "stock": "Stocks",
+    "forex": "Forex"
+  },
+  "count": "{count, plural, one {# asset} other {# assets}}",
+  "soon": "Coming soon",
+  "needsBroker": "Today with your MetaTrader connected",
+  "marketsAria": "Markets",
+  "listAria": "{market} assets",
+  "back": "Markets",
+  "backAria": "Back to markets",
+  "searchLabel": "Search every market",
+  "searchPlaceholder": "Search gold, BTC, EURUSD…",
+  "clearSearch": "Clear search",
+  "searchResults": "{count, plural, one {# result} other {# results}}",
+  "noResults": "Nothing for “{query}” yet. Try another name or ticker.",
+  "showAll": "Show all {count} assets",
+  "igniting": "Powering on the chart",
+  "ignitingAria": "Loading the {symbol} chart",
+  "keysHint": "Arrows to move · Enter to open · Esc to go back",
+  "onboardingStart": "Get started",
+  "names": {
+    "XAU": "Gold",
+    "XAG": "Silver",
+    "XPT": "Platinum",
+    "XPD": "Palladium",
+    "HG1": "Copper",
+    "WTI": "WTI crude oil",
+    "XBR": "Brent crude oil",
+    "URALS": "Urals crude oil",
+    "GAU": "Gold (gram)",
+    "XAGG": "Silver (gram)"
+  },
+  "examples": {
+    "XAU": "gold",
+    "XAG": "silver",
+    "XPT": "platinum",
+    "XPD": "palladium",
+    "HG1": "copper",
+    "WTI": "oil",
+    "XBR": "oil",
+    "URALS": "oil",
+    "GAU": "gold",
+    "XAGG": "silver"
+  }
+}

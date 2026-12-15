@@ -1,0 +1,27 @@
+{
+  "live": "En vivo",
+  "connecting": "Conectando",
+  "offline": "Sin conexión",
+  "loading": "Cargando…",
+  "error": "Error",
+  "liveSio": "En vivo · CoinGecko",
+  "liveBinanceWs": "En vivo · CoinGecko",
+  "liveDb": "En vivo · BD",
+  "paused": "En pausa",
+  "liveBinance": "En vivo · Binance",
+  "connected": "Conectado",
+  "vol": "Vol",
+  "range": "Rango",
+  "hints": {
+    "indicators": "indicadores",
+    "strategy": "estrategia",
+    "book": "libro",
+    "alerts": "alertas",
+    "ai": "IA",
+    "crosshair": "mira",
+    "timeframe": "temporalidad",
+    "chartType": "tipo de gráfico",
+    "timeframeDigits": "temporalidad en minutos",
+    "closeAll": "cerrar todo"
+  }
+}

@@ -1,0 +1,18 @@
+export const DOCK_RANGE_FULL = 'flex [[data-dock-fit~=r]_&]:hidden';
+export const DOCK_RANGE_COMPACT = 'hidden [[data-dock-fit~=r]_&]:flex';
+export const DOCK_STATUS_LABEL = '[[data-dock-fit~=s]_&]:hidden';
+export const DOCK_MANUAL_LABEL = '[[data-dock-fit~=m]_&]:hidden';
+export const DOCK_QUICK_LABEL = '[[data-dock-fit~=q]_&]:hidden';
+export const DOCK_QUICK_DOT = 'hidden [[data-dock-fit~=q]_&]:block';
+export const DOCK_TAB_LABEL = '[[data-dock-fit~=t]_&]:hidden';
+export const DOCK_BAR_SYMBOL = '[[data-dock-fit~=y]_&]:hidden';
+export const DOCK_LOT_STEPPER = '[[data-dock-fit~=l]_&]:hidden';
+export const DOCK_BAR_POSITIONS = '[[data-dock-fit~=p]_&]:hidden';
+export const DOCK_ACCOUNT_LABEL = '[[data-dock-fit~=a]_&]:hidden';
+export const DOCK_STATUS_SLOT = 'w-[112px] [[data-dock-fit~=e]_&]:w-0';
+export const DOCK_STATUS_TEXT = 'left-0 right-0 [[data-dock-fit~=e]_&]:left-auto [[data-dock-fit~=e]_&]:w-[168px]';
+export const DOCK_BAR_TIGHT = '[[data-dock-fit~=g]_&]:gap-1';
+export const DOCK_STATUS_TIGHT_R = '[[data-dock-fit~=g]_&]:pr-1.5';
+export const DOCK_STATUS_TIGHT_X = '[[data-dock-fit~=g]_&]:px-1.5';
+export const DOCK_STATUS_BOX = '[[data-dock-fit~=z]_&]:hidden';
+export const DOCK_TOOLS = 'contents [&>div:first-child:has(>div:empty:only-child)]:hidden';

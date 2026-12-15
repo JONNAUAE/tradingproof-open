@@ -1,0 +1,16 @@
+{
+  "toggle": "Liquidation heatmap",
+  "toggleShort": "Liq. map",
+  "toggleOn": "Hide liquidation heatmap",
+  "toggleUnavailable": "Liquidation heatmap: only for BTC, ETH, SOL, BNB and XRP",
+  "legendTitle": "Estimated · US$",
+  "legendInfo": "How the estimate works",
+  "modelNote": "Estimate, not real positions: today's USDT-perpetual open interest is spread over the prices where volume traded in the last 7 days, at 5x–100x leverage, split long/short by funding. Levels the price already crossed are removed.",
+  "sources": "Data: CoinGecko derivatives · {venues}",
+  "loading": "Loading estimate…",
+  "unavailable": "Estimate unavailable right now",
+  "outOfRange": "No estimate for this period",
+  "tooltipLongs": "Est. long liquidations",
+  "tooltipShorts": "Est. short liquidations",
+  "tooltipAt": "at {price}"
+}

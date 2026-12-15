@@ -1,0 +1,162 @@
+{
+  "button": {
+    "label": "Order flow",
+    "turnOn": "Encender el order flow en {symbol}",
+    "turnOff": "Apagar el order flow en {symbol}",
+    "settings": "Ajustes del order flow",
+    "shortcut": "Alt + O",
+    "unavailable": "{symbol} todavía no tiene order flow"
+  },
+  "plan": {
+    "pairLocked": "El order flow de {symbol} es de Pro: ver planes",
+    "liveOnly": "En vivo",
+    "historyWithPro": "· historia con Pro",
+    "liveOnlyHelp": "En Free ves Bitcoin y oro en vivo. Pro abre 7 días de historia en los 10 pares; Quant, 30 días.",
+    "sevenDays": "Historia: 7 días",
+    "thirtyWithQuant": "· 30 con Quant",
+    "sevenDaysHelp": "Pro guarda 7 días de order flow. Quant abre 30 días en los 10 pares."
+  },
+  "lens": {
+    "turnOn": "Encender la lupa",
+    "turnOff": "Apagar la lupa",
+    "shortcut": "Alt + M"
+  },
+  "xray": {
+    "valueTop": "Techo de valor",
+    "valueBottom": "Piso de valor",
+    "mostTraded": "Más negociado",
+    "delta": "Diferencia",
+    "cumulative": "Acumulado"
+  },
+  "detail": {
+    "price": "Precio",
+    "bought": "Compraron",
+    "sold": "Vendieron",
+    "delta": "Diferencia",
+    "ofCandle": "De la vela",
+    "candle": "Vela",
+    "cumulative": "Acumulado",
+    "resting": "En espera"
+  },
+  "header": {
+    "region": "Lectura del order flow",
+    "source": "Binance Futuros · velas de {tf}",
+    "range": "{from} a {to}",
+    "buyersVsSellers": "Compradores contra vendedores",
+    "buys": "Compras",
+    "sessionDelta": "Diferencia de la sesión",
+    "sessionDeltaShort": "Diferencia",
+    "collapse": "Ocultar la lectura",
+    "expand": "Mostrar la lectura",
+    "noData": "Todavía no hay historia de este par.",
+    "sourceMismatch": "Las velas del gráfico no son de Binance Futuros: el order flow se abre cuando el gráfico muestra futuros.",
+    "emptySession": "La sesión de hoy todavía no tiene operaciones.",
+    "unsupportedType": "Este tipo de gráfico no se abre por dentro: cambia a velas para ver el order flow.",
+    "noEngine": "Conectando con Binance Futuros…",
+    "sessionHelp": "La sesión es el día (hora UTC) de la última vela que estás viendo; en velas de 1 día o más, lo que estás viendo.",
+    "venue": "Binance · Futuros"
+  },
+  "footer": {
+    "biggest": "La operación más grande: <b>{usd}</b> de {side, select, buy {compra} other {venta}} en <b>{price}</b> a las {time}.",
+    "heaviest": "La vela de las {time} fue la más cargada: <b>{delta} {unit}</b> a favor de {side, select, buy {compradores} other {vendedores}}.",
+    "zones": "Hay <b>{n}</b> {n, plural, one {zona} other {zonas}} donde un lado dominó 3 o más precios seguidos: las franjas de color.",
+    "noZones": "En la sesión ningún lado dominó 3 precios seguidos.",
+    "value": "Zona de valor: <b>{bottom}</b> a <b>{top}</b>.",
+    "inferred": "(leída de las operaciones)"
+  },
+  "settings": {
+    "title": "Order flow",
+    "subtitle": "{symbol} · se recuerda por activo",
+    "layers": "Capas",
+    "xray": "Rayos X",
+    "heat": "Mapa de color",
+    "bigTrades": "Operaciones grandes",
+    "profile": "Perfil y zona de valor",
+    "sessions": "Sesiones · HVN/LVN",
+    "sessionMode": "Sesiones",
+    "sessionModeSessions": "Asia · Londres · Nueva York · Cierre",
+    "sessionModeDay": "Día (UTC)",
+    "sessionsHelp": "Un perfil por sesión (hora UTC), de izquierda a derecha: su POC, su zona de valor, su HVN y su LVN. El POC que nadie cruzó después sigue a la derecha. Describe lo que pasó: no es una recomendación.",
+    "deltaStrips": "Diferencia y acumulado",
+    "iceberg": "Icebergs",
+    "walls": "Paredes del libro",
+    "lens": "Lupa",
+    "bin": "Escalón",
+    "binAuto": "Automático",
+    "binHelp": "Automático: cada fila mide al menos 9 px con el zoom que tengas.",
+    "imbalance": "Desequilibrio",
+    "imbalanceHelp": "Un lado con {pct} o más del otro en la diagonal se enciende.",
+    "heatMap": "Mapa de color",
+    "heatContrast": "Contraste",
+    "heatContrastHelp": "Más contraste: lo chico queda casi negro y solo brillan las órdenes grandes.",
+    "heatSaturation": "Saturación",
+    "heatSaturationHelp": "Desde qué tamaño una orden ya se ve con el color máximo: 100 % = las más grandes de lo que ves; menos = más paredes brillan.",
+    "heatMinFilter": "Filtro mínimo",
+    "heatMinFilterHelp": "Oculta las órdenes menores a este % del color máximo.",
+    "heatScale": "Escala",
+    "heatScaleAuto": "Automática",
+    "heatScaleFixed": "Fija",
+    "heatScaleHelp": "Automática se ajusta a lo que ves. Fija se congela al elegirla y no cambia al mover ni con zoom.",
+    "bigTrade": "Operación grande desde",
+    "bigTradeDefault": "Por defecto ({usd})",
+    "turnOff": "Apagar en {symbol}",
+    "close": "Cerrar",
+    "help": "Ventas a la izquierda, compras a la derecha, por escalón. Lo que brilla es un desequilibrio; el recuadro violeta, el precio con más volumen de la vela. Describe lo que pasó: no es una recomendación.",
+    "howToRead": "Cómo se lee"
+  },
+  "unavailable": {
+    "title": "{symbol} todavía no tiene order flow",
+    "body": "Por ahora lo tienen estos 10 pares:",
+    "open": "Abrir {name}"
+  },
+  "marks": {
+    "iceberg": "Iceberg",
+    "absorption": "Absorción",
+    "sweep": "Barrida",
+    "wallStanding": "Pared en pie",
+    "wallFilled": "Pared ejecutada",
+    "wallPulled": "Pared retirada",
+    "shown": "Lo que mostraba",
+    "levels": "Escalones",
+    "fromBook": "Comprobado con el libro",
+    "fromTape": "Leído de las operaciones"
+  },
+  "legend": {
+    "noData": "Sin historia todavía",
+    "sourceMismatch": "Las velas no son de futuros",
+    "emptySession": "Sesión sin operaciones",
+    "unsupportedType": "Cambia a velas para el order flow",
+    "showFooter": "Mostrar las frases del order flow",
+    "hideFooter": "Ocultar las frases del order flow"
+  },
+  "tape": {
+    "noBook": "Los pools on-chain no tienen libro de órdenes: aquí no hay mapa de color, paredes ni icebergs. Todo sale de la cinta de trades.",
+    "attribution": "Data by CoinGecko API",
+    "source": "Cinta on-chain · CoinGecko · velas de {tf}",
+    "phoenixBook": "El libro de órdenes sale de Phoenix (perpetuo en Solana): mapa de color, paredes e icebergs. El pool on-chain no tiene libro; el precio de Phoenix puede diferir un poco del pool.",
+    "bookAttribution": "Libro: Phoenix",
+    "coverageGap": "La cinta on-chain cubre estas velas solo en parte: las llena desde que empezó a leer las operaciones. 1m y 5m se llenan primero.",
+    "coverageGapShort": "La cinta cubre estas velas en parte"
+  },
+  "sessions": {
+    "untouchedPoc": "POC sin tocar",
+    "hvn": "HVN",
+    "lvn": "LVN",
+    "asia": "Asia",
+    "london": "Londres",
+    "newYork": "Nueva York",
+    "close": "Cierre",
+    "day": "Día (UTC)"
+  },
+  "gamma": {
+    "layer": "Gamma (GEX)",
+    "help": "Opciones de Deribit: flip, call wall y put wall de {asset}. Describe cómo están posicionadas las opciones; no es un pronóstico.",
+    "title": "GEX",
+    "callWall": "Call wall",
+    "putWall": "Put wall",
+    "flip": "Flip",
+    "attribution": "Gamma: opciones de Deribit",
+    "stale": "dato de hace {min} min",
+    "unavailable": "La gamma de Deribit no está disponible ahora."
+  }
+}

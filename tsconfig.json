@@ -1,0 +1,57 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@tp/types": [
+        "./packages/types/src/index.ts"
+      ],
+      "@tp/indicators": [
+        "./packages/indicators/src/index.ts"
+      ],
+      "@clerk/nextjs": [
+        "./src/open/stubs/clerk.tsx"
+      ],
+      "socket.io-client": [
+        "./src/open/socketShim.ts"
+      ]
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "reference",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    ".qa"
+  ]
+}

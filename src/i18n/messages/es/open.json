@@ -1,0 +1,38 @@
+{
+  "brand": "TradingProof Open",
+  "loading": "Cargando gráfico…",
+  "panel": {
+    "label": "Panel lateral",
+    "show": "Mostrar panel lateral",
+    "hide": "Ocultar panel lateral",
+    "close": "Cerrar panel",
+    "empty": "Panel lateral"
+  },
+  "dock": {
+    "label": "Dock inferior",
+    "show": "Mostrar dock",
+    "hide": "Ocultar dock",
+    "empty": "Dock"
+  },
+  "boot": {
+    "failedTitle": "No se pudo cargar la lista de mercados",
+    "failedBody": "CoinGecko no respondió, así que todavía no hay un activo para abrir. Suele resolverse en segundos.",
+    "failedBodyRateLimited": "Este despliegue alcanzó su límite de consultas a CoinGecko por minuto. Se libera en menos de un minuto.",
+    "failedBodyOffline": "Parece que no hay conexión a internet. Se reintenta cuando vuelva.",
+    "failedBodyNoKey": "Este despliegue no tiene COINGECKO_API_KEY y la API pública de CoinGecko solo permite unas pocas consultas por minuto. En tu propio despliegue, configura una llave.",
+    "retry": "Reintentar",
+    "autoRetry": "Se reintenta solo cada {seconds} s.",
+    "linkFailed": "No se pudo abrir el activo de este enlace. Se abre el primero de tendencias.",
+    "dismiss": "Cerrar aviso"
+  },
+  "venue": {
+    "onchain": "{network} · on-chain",
+    "coin": "CoinGecko · precio agregado"
+  },
+  "chartNotice": {
+    "unavailable": "CoinGecko no tiene ahora la historia de precios de este activo (token muy nuevo o límite de consultas).",
+    "oneCandle": "Este activo tiene una sola vela por ahora: el gráfico se dibuja desde la segunda.",
+    "serverError": "El servidor de esta app no devolvió las velas. Se reintenta solo cada pocos segundos.",
+    "retryNow": "Reintentar ahora"
+  }
+}

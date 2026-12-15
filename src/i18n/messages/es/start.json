@@ -1,0 +1,52 @@
+{
+  "title": "¿Qué mercado quieres ver?",
+  "subtitle": "Escoge un mercado y después el activo: el gráfico se enciende con él.",
+  "markets": {
+    "crypto": "Cripto",
+    "commodity": "Commodities",
+    "index": "Nasdaq e índices",
+    "stock": "Acciones",
+    "forex": "Forex"
+  },
+  "count": "{count, plural, one {# activo} other {# activos}}",
+  "soon": "Pronto",
+  "needsBroker": "Hoy con tu MetaTrader conectado",
+  "marketsAria": "Mercados",
+  "listAria": "Activos de {market}",
+  "back": "Mercados",
+  "backAria": "Volver a los mercados",
+  "searchLabel": "Buscar en todos los mercados",
+  "searchPlaceholder": "Busca oro, BTC, EURUSD…",
+  "clearSearch": "Borrar la búsqueda",
+  "searchResults": "{count, plural, one {# resultado} other {# resultados}}",
+  "noResults": "Nada con «{query}» todavía. Prueba con otro nombre o ticker.",
+  "showAll": "Ver los {count} activos",
+  "igniting": "Encendiendo el gráfico",
+  "ignitingAria": "Cargando el gráfico de {symbol}",
+  "keysHint": "Flechas para moverte · Enter para abrir · Esc para volver",
+  "onboardingStart": "Empezar",
+  "names": {
+    "XAU": "Oro",
+    "XAG": "Plata",
+    "XPT": "Platino",
+    "XPD": "Paladio",
+    "HG1": "Cobre",
+    "WTI": "Petróleo WTI",
+    "XBR": "Petróleo Brent",
+    "URALS": "Petróleo Urales",
+    "GAU": "Oro (gramo)",
+    "XAGG": "Plata (gramo)"
+  },
+  "examples": {
+    "XAU": "oro",
+    "XAG": "plata",
+    "XPT": "platino",
+    "XPD": "paladio",
+    "HG1": "cobre",
+    "WTI": "petróleo",
+    "XBR": "petróleo",
+    "URALS": "petróleo",
+    "GAU": "oro",
+    "XAGG": "plata"
+  }
+}

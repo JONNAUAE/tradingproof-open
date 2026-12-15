@@ -1,0 +1,40 @@
+{
+  "shield": {
+    "asyncTitle": "Error asíncrono (ignorado)",
+    "renderTitle": "Error al dibujar el chart",
+    "reload": "Recargar chart",
+    "dismiss": "Descartar",
+    "unknownRender": "Error de dibujo desconocido",
+    "unknownWindow": "Error desconocido en la ventana",
+    "unhandledRejection": "Promesa rechazada sin manejar"
+  },
+  "app": {
+    "title": "Algo salió mal",
+    "fallback": "Ocurrió un error inesperado",
+    "retry": "Reintentar",
+    "reload": "Recargar página"
+  },
+  "chart": {
+    "title": "Error del chart",
+    "fallback": "El chart encontró un error",
+    "reload": "Recargar chart",
+    "home": "Ir al inicio"
+  },
+  "details": {
+    "show": "Ver detalles técnicos",
+    "hide": "Ocultar detalles técnicos",
+    "errorId": "ID del error:"
+  },
+  "region": {
+    "title": "No disponible en tu región",
+    "body": "Por las normas de sanciones internacionales, TradingProof no está disponible en tu país o región.",
+    "contact": "¿Crees que es un error? Escríbenos a"
+  },
+  "chartBoundary": {
+    "title": "Error al renderizar el chart",
+    "unknown": "Error desconocido en el motor de chart",
+    "hint": "El último frame queda visible debajo. Pulsa Reiniciar para remontar el chart.",
+    "reset": "Reiniciar",
+    "dismiss": "Descartar"
+  }
+}

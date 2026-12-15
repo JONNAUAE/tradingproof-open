@@ -1,0 +1,402 @@
+{
+  "section": {
+    "title": "Order flow",
+    "expand": "Expand order flow",
+    "collapse": "Collapse order flow",
+    "enable": "Enable {name}",
+    "disable": "Disable {name}",
+    "settings": "{name} settings",
+    "closeSettings": "Close settings",
+    "locked": "Requires {tier}",
+    "unavailable": "Not available in this market",
+    "tier": {
+      "free": "Free",
+      "pro": "Pro",
+      "quant": "Quant"
+    }
+  },
+  "vpNodes": {
+    "hvn": "HVN",
+    "lvn": "LVN",
+    "dataWindow": "Volume nodes",
+    "alertTitle": "Alert on {kind} node",
+    "alertLabel": "{kind} node",
+    "crossAbove": "Fires when price crosses above {price}",
+    "crossBelow": "Fires when price crosses below {price}",
+    "createAlert": "Create alert",
+    "cancel": "Cancel",
+    "param": {
+      "nodes": "HVN/LVN nodes",
+      "hvnPct": "HVN threshold",
+      "lvnPct": "LVN threshold",
+      "maxNodes": "Max nodes",
+      "style": "Node style",
+      "labels": "Node labels",
+      "extend": "Extend nodes",
+      "optLines": "Lines",
+      "optBands": "Bands",
+      "optProfile": "Profile",
+      "optRight": "To the right"
+    }
+  },
+  "sdvp": {
+    "supply": "SUPPLY",
+    "demand": "DEMAND",
+    "dataWindow": "Supply/Demand profile",
+    "sentiment": "Sentiment",
+    "bullish": "buyers",
+    "bearish": "sellers",
+    "neutral": "neutral",
+    "estimated": "estimated",
+    "alertTitle": "Alert on {zone} zone",
+    "alertLabel": "{zone} zone",
+    "crossAbove": "Fires when price crosses above {price}",
+    "crossBelow": "Fires when price crosses below {price}",
+    "createAlert": "Create alert",
+    "openSettings": "Settings",
+    "cancel": "Cancel",
+    "param": {
+      "mode": "Scope",
+      "lookback": "Lookback",
+      "rows": "Rows",
+      "valueArea": "Value area",
+      "threshold": "S/D threshold",
+      "source": "Volume source",
+      "composition": "Composition",
+      "placement": "Placement",
+      "profileWidth": "Profile width",
+      "opacity": "Opacity",
+      "showZones": "Show zones",
+      "showProfile": "Show profile",
+      "showPoc": "Show POC / VA",
+      "optVisible": "Visible",
+      "optRolling": "Rolling",
+      "optSession": "Session",
+      "optPolarity": "Bar polarity",
+      "optTickRule": "Tick rule",
+      "optPressure": "Buy/sell pressure",
+      "optTotal": "Total",
+      "optUpDown": "Buy/sell",
+      "optSentiment": "Sentiment",
+      "optRight": "Right",
+      "optLeft": "Left"
+    }
+  },
+  "tpo": {
+    "dataWindow": "Market Profile",
+    "poc": "POC (time)",
+    "valueArea": "Value area",
+    "initialBalance": "Initial balance",
+    "singlePrints": "Single prints",
+    "needsIntraday": "switch to an intraday timeframe",
+    "ibShort": "IB",
+    "alertTitle": "Alert on {level}",
+    "alertLabel": "{level}",
+    "crossAbove": "Fires when price crosses above {price}",
+    "crossBelow": "Fires when price crosses below {price}",
+    "createAlert": "Create alert",
+    "openSettings": "Settings",
+    "cancel": "Cancel",
+    "level": {
+      "poc": "POC",
+      "vah": "VAH",
+      "val": "VAL",
+      "ib_high": "IB high",
+      "ib_low": "IB low"
+    },
+    "param": {
+      "block": "Block size",
+      "session": "Session",
+      "customStart": "Custom start (UTC h)",
+      "customEnd": "Custom end (UTC h)",
+      "rows": "Rows",
+      "valueArea": "Value area",
+      "ibBlocks": "IB blocks",
+      "band": "Alert band",
+      "layout": "Layout",
+      "showIb": "Show initial balance",
+      "showSinglePrints": "Show single prints",
+      "showPoc": "Show POC / VA",
+      "opacity": "Opacity",
+      "optUtcDay": "UTC day",
+      "optAsia": "Asia",
+      "optLondon": "London",
+      "optNewYork": "New York",
+      "optCustom": "Custom",
+      "optValueArea": "Value area",
+      "optInitialBalance": "Initial balance",
+      "optBlocks": "Blocks",
+      "optLetters": "Letters"
+    }
+  },
+  "levelFlip": {
+    "dataWindow": "Level Flip",
+    "support": "Support",
+    "resistance": "Resistance",
+    "price": "Price",
+    "addLine": "Double-click to draw a line here",
+    "state": {
+      "active": "Active",
+      "broken": "Broken",
+      "retest": "Retest",
+      "confirmed": "Confirmed"
+    },
+    "param": {
+      "tolerancePct": "Cluster tolerance",
+      "pivotArm": "Pivot arm",
+      "lookback": "Lookback",
+      "minBreakPct": "Min break",
+      "minBreakVolume": "Min break volume ×",
+      "maxPullback": "Max pullback bars",
+      "confirmBars": "Confirm bars",
+      "maxLevels": "Max levels",
+      "showMarkers": "Show flip markers",
+      "showPills": "Show axis pills",
+      "opacity": "Opacity"
+    }
+  },
+  "liquidations": {
+    "title": "Liquidations",
+    "chipLabel": "LIQ",
+    "settingsLabel": "Liquidations settings",
+    "dataWindow": "Liquidations",
+    "shortLiq": "Short liquidated",
+    "longLiq": "Long liquidated",
+    "atLeast": "≥ {amount}",
+    "events": "{count} events",
+    "range": "Range",
+    "floorNote": "Observed floor — Binance throttles forceOrder to 1 event/s",
+    "settings": {
+      "showShorts": "Show shorts",
+      "showLongs": "Show longs",
+      "minMode": "Minimum threshold",
+      "minAuto": "Auto (p75)",
+      "minUsd": "Manual USD",
+      "minUsdValue": "Minimum (USD)",
+      "style": "Style",
+      "styleCircle": "Circle",
+      "styleMarks": "Marks",
+      "showRange": "Price range",
+      "opacity": "Opacity",
+      "reset": "Reset to defaults"
+    }
+  },
+  "footprintStyle": {
+    "title": "Footprint",
+    "chipLabel": "FOOTPRINT",
+    "settingsLabel": "Footprint settings",
+    "hint": "Zoom in to reveal the bid/ask matrix",
+    "settings": {
+      "autoTransform": "Auto-transform by zoom",
+      "threshold": "Matrix threshold (px)",
+      "imbalance": "Imbalance ratio",
+      "minVol": "Minimum cell volume",
+      "showNumbers": "Show numbers",
+      "compactNumbers": "Compact numbers",
+      "showDeltaRow": "Delta row",
+      "stackedBorder": "Cell borders",
+      "absorptionMarker": "Absorption marker",
+      "pocBorder": "Candle POC",
+      "reset": "Reset to defaults"
+    }
+  },
+  "tradeBubbles": {
+    "title": "Trade bubbles",
+    "chipLabel": "TAPE",
+    "settingsLabel": "Trade bubbles settings",
+    "buy": "Market buy",
+    "sell": "Market sell",
+    "trades": "{count} trades",
+    "floorNote": "Observed tape floor (USD-M Perp) — not the whole market.",
+    "settings": {
+      "showBuy": "Show buys",
+      "showSell": "Show sells",
+      "minMode": "Minimum threshold",
+      "minAuto": "Auto (p75)",
+      "minUsd": "Manual USD",
+      "minUsdValue": "Minimum (USD)",
+      "scale": "Radius scale",
+      "scaleSqrt": "Square root (area ∝ vol)",
+      "scaleLog": "Logarithmic",
+      "showLabels": "Numbers inside",
+      "snapToCandle": "Snap to candle",
+      "opacity": "Opacity",
+      "reset": "Reset to defaults"
+    },
+    "actions": {
+      "arm": "Whale alert",
+      "backtest": "Backtest",
+      "armOk": "Whale alert armed.",
+      "armDup": "You already have this alert armed.",
+      "armLimit": "Alert limit reached (upgrade your plan).",
+      "armFail": "Could not arm the alert.",
+      "btOk": "Backtest: {fires} fires over 30 days.",
+      "btBusy": "Backtest running, try again shortly.",
+      "btPlan": "Backtest requires the Pro plan.",
+      "btFail": "Could not run the backtest.",
+      "btNoCoverage": "No tape history to backtest — big trades are a forward-only signal (tape captured since the feature went live).",
+      "offline": "Offline. Please try again."
+    }
+  },
+  "sweeps": {
+    "title": "Sweeps <400 ms",
+    "chipLabel": "SWP",
+    "settingsLabel": "Sweeps settings",
+    "buy": "Buy sweep",
+    "sell": "Sell sweep",
+    "levels": "{count} levels",
+    "trades": "{count} trades",
+    "speed": "{ms} ms",
+    "floorNote": "Observed tape floor (USD-M Perp) — not the whole market.",
+    "settings": {
+      "showBuy": "Show buy sweeps",
+      "showSell": "Show sell sweeps",
+      "minMode": "Minimum threshold",
+      "minAuto": "Auto (server floor)",
+      "minUsd": "Manual USD",
+      "minUsdValue": "Minimum (USD)",
+      "minLevels": "Minimum levels",
+      "window": "Window",
+      "windowValue": "{ms} ms (server)",
+      "showLabels": "Labels (SWP · ∑n)",
+      "opacity": "Opacity",
+      "reset": "Reset to defaults"
+    },
+    "actions": {
+      "arm": "Sweep alert",
+      "backtest": "Backtest",
+      "armOk": "Sweep alert armed.",
+      "armDup": "You already have this alert armed.",
+      "armLimit": "Alert limit reached (upgrade your plan).",
+      "armFail": "Could not arm the alert.",
+      "btNoCoverage": "No tape history to backtest — sweeps are a forward-only signal (tape captured since the feature went live).",
+      "offline": "Offline. Please try again."
+    }
+  },
+  "stopRun": {
+    "title": "Stop-runs",
+    "chipLabel": "STP",
+    "settingsLabel": "Stop-runs settings",
+    "buy": "Buy-side stop-run",
+    "sell": "Sell-side stop-run",
+    "bins": "{count} bins",
+    "trades": "{count} trades",
+    "speed": "{ms} ms",
+    "liq": "LIQ {amount} · {count} liqs",
+    "liqNone": "No liquidations observed (floor — not zero)",
+    "reclaim": "POC reclaim (reversal)",
+    "continuation": "Continuation",
+    "floorNote": "Observed tape floor (USD-M Perp) — not the whole market.",
+    "settings": {
+      "showSell": "Show sell-side (long hunts)",
+      "showBuy": "Show buy-side (short hunts)",
+      "minMode": "Minimum threshold",
+      "minAuto": "Auto (server floor)",
+      "minUsd": "Manual USD",
+      "minUsdValue": "Minimum (USD)",
+      "minRangeBins": "Minimum bins swept",
+      "requireLiq": "Require real liquidations",
+      "window": "Window",
+      "windowValue": "1m candle (server)",
+      "showLabels": "Labels (STP · ∑n)",
+      "opacity": "Opacity",
+      "reset": "Reset to defaults"
+    },
+    "actions": {
+      "arm": "Stop-run alert",
+      "backtest": "Backtest",
+      "armOk": "Stop-run alert armed.",
+      "armDup": "You already have this alert armed.",
+      "armLimit": "Alert limit reached (upgrade your plan).",
+      "armFail": "Could not arm the alert.",
+      "btOk": "Backtest: {fires} stop-runs in {days}d · liq coverage {cov}%.",
+      "btBusy": "Server busy with backtests — try again shortly.",
+      "btPlan": "Backtest requires the Pro plan.",
+      "btFail": "Could not run the backtest.",
+      "offline": "Offline. Please try again."
+    }
+  },
+  "clusterMagnifier": {
+    "title": "Cluster magnifier",
+    "chipLabel": "MAGNIFIER",
+    "off": "off",
+    "settingsLabel": "Magnifier settings",
+    "enabled": "Magnifier on (Alt+M)",
+    "radius": "Radius (candles)",
+    "mode": "Data",
+    "mode_bidask": "Bid × Ask",
+    "mode_delta": "Delta",
+    "mode_volume": "Volume",
+    "imbalance": "Imbalance ratio",
+    "showNumbers": "Show numbers",
+    "columnWidth": "Column width (px)",
+    "reset": "Reset to defaults",
+    "hint": "Shows the internal bid/ask of the candles under the cursor without changing the chart mode. Data is USD-M perpetual; chart candles may be spot."
+  },
+  "deltaCandles": {
+    "label": "Delta candles (real footprint)",
+    "hint": "Real buy − sell volume of each candle, from the footprint. On CVD: running total from its anchor. No wicks: the stored footprint has no order of trades inside a candle."
+  },
+  "of2Door": {
+    "title": "Classic footprint layers",
+    "subtitle": "Pro plan or higher · Binance crypto",
+    "onCount": "{count} on",
+    "dotLabel": "{count, plural, one {# classic layer on} other {# classic layers on}}",
+    "footprintWhere": "Chart type · 1m, 5m, 15m and 1h",
+    "lensWhere": "BTC, ETH and SOL only · up to 1D"
+  },
+  "of2Indicators": {
+    "section": "Order flow",
+    "soon": "Soon",
+    "helpFor": "How {name} is calculated and how to read it",
+    "formula": "Formula:",
+    "reading": "Reading:",
+    "items": {
+      "of_delta": {
+        "name": "Delta (real)",
+        "short": "Aggressive buys − sells of each candle",
+        "formula": "Market-bought volume − market-sold volume in the candle, adding up the real trades.",
+        "reading": "Bars above zero: aggressive buying weighed more in that candle; below zero, selling did. A rising candle with negative delta shows price moved against the flow."
+      },
+      "of_cvd": {
+        "name": "Cumulative delta (real CVD)",
+        "short": "Running delta, per session or continuous",
+        "formula": "Candle-by-candle sum of the delta. Per session it resets at 00:00 UTC (no reset on 1-day or higher timeframes); continuous adds up from the first candle with data. If a candle is missing, the line stops until the next reset.",
+        "reading": "Rising line: aggressive buying dominates the period; falling: selling does. If price makes a new high and the cumulative delta does not, the move came with less aggressive buying."
+      },
+      "of_volume": {
+        "name": "Buy and sell volume",
+        "short": "Aggressive buys and sells of each candle",
+        "formula": "Two lines: market-bought (green) and market-sold (red) volume in each candle, from the real trades.",
+        "reading": "Shows who took part and how much. Both lines rising together means heavy activity on both sides; when they split, one side dominates."
+      },
+      "of_ratio": {
+        "name": "Buy/sell ratio",
+        "short": "Buys ÷ sells of each candle",
+        "formula": "Market-bought volume ÷ market-sold volume in the candle. Empty when the candle had no sells (the division makes no sense).",
+        "reading": "Above 1: more aggressive buys than sells (2 = twice as much). Below 1: more sells (0.5 = half as many buys as sells)."
+      },
+      "of_poc": {
+        "name": "Point of control",
+        "short": "Of each candle and of the current session",
+        "formula": "The price level with the most traded volume: one dot per candle and a line with the session (UTC day) value accumulated up to each candle, never looking at future candles. The price is the lower edge of the level.",
+        "reading": "It is the price the market accepted the most. Price tends to come back to it; moving away with volume shows the market is looking for a new value."
+      },
+      "of_value_area": {
+        "name": "Value area high and low",
+        "short": "Value area (70%) per candle and of the session",
+        "formula": "Starting at the point of control, neighbouring levels are added, the larger one first, until 70% of the volume is reached (adjustable): the highest level is the high and the lowest, the low. Per candle and for the current session (UTC day).",
+        "reading": "Inside the area the market trades in balance. A close above the high or below the low shows price left the accepted range; coming back inside shows it was rejected."
+      },
+      "of_stacked_imbalance": {
+        "name": "Stacked imbalances",
+        "short": "Zones of 3+ imbalances in a row",
+        "formula": "Imbalance: at a level, buys are ≥ 3 times the sells of the level below (or sells ≥ 3 times the buys of the level above). With 3 or more in a row on the same side a zone is marked and extends right until a later candle closes on the other side.",
+        "reading": "Green zone: an aggressive buying side left its footprint at those prices; red zone: a selling side. While no candle closes through it, the zone stays on the chart."
+      }
+    }
+  },
+  "of2Backtest": {
+    "noHistory": "There is no order flow history for this pair in that period yet, so it can't be tested against history."
+  }
+}

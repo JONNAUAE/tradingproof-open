@@ -1,0 +1,162 @@
+{
+  "plan": {
+    "pairLocked": "{symbol} order flow comes with Pro: see plans",
+    "liveOnly": "Live",
+    "historyWithPro": "· history with Pro",
+    "liveOnlyHelp": "Free shows Bitcoin and gold live. Pro opens 7 days of history on all 10 pairs; Quant, 30 days.",
+    "sevenDays": "History: 7 days",
+    "thirtyWithQuant": "· 30 with Quant",
+    "sevenDaysHelp": "Pro keeps 7 days of order flow. Quant opens 30 days on all 10 pairs."
+  },
+  "button": {
+    "label": "Order flow",
+    "turnOn": "Turn on order flow for {symbol}",
+    "turnOff": "Turn off order flow for {symbol}",
+    "settings": "Order flow settings",
+    "shortcut": "Alt + O",
+    "unavailable": "{symbol} has no order flow yet"
+  },
+  "lens": {
+    "turnOn": "Turn on the magnifier",
+    "turnOff": "Turn off the magnifier",
+    "shortcut": "Alt + M"
+  },
+  "xray": {
+    "valueTop": "Value area high",
+    "valueBottom": "Value area low",
+    "mostTraded": "Most traded",
+    "delta": "Delta",
+    "cumulative": "Cumulative"
+  },
+  "detail": {
+    "price": "Price",
+    "bought": "Bought",
+    "sold": "Sold",
+    "delta": "Delta",
+    "ofCandle": "Of the candle",
+    "candle": "Candle",
+    "cumulative": "Cumulative",
+    "resting": "Resting"
+  },
+  "header": {
+    "region": "Order flow reading",
+    "source": "Binance Futures · {tf} candles",
+    "range": "{from} to {to}",
+    "buyersVsSellers": "Buyers vs. sellers",
+    "buys": "Buys",
+    "sessionDelta": "Session delta",
+    "sessionDeltaShort": "Delta",
+    "collapse": "Hide the reading",
+    "expand": "Show the reading",
+    "noData": "No history for this pair yet.",
+    "sourceMismatch": "The chart candles are not from Binance Futures: the order flow opens when the chart shows futures.",
+    "emptySession": "Today's session has no trades yet.",
+    "unsupportedType": "This chart type can't be opened up: switch to candles to see the order flow.",
+    "noEngine": "Connecting to Binance Futures…",
+    "sessionHelp": "The session is the day (UTC) of the last candle in view; on 1-day candles or longer, what is in view.",
+    "venue": "Binance · Futures"
+  },
+  "footer": {
+    "biggest": "Largest trade: <b>{usd}</b> {side, select, buy {bought} other {sold}} at <b>{price}</b> at {time}.",
+    "heaviest": "The {time} candle was the heaviest: <b>{delta} {unit}</b> in favor of {side, select, buy {buyers} other {sellers}}.",
+    "zones": "There {n, plural, one {is} other {are}} <b>{n}</b> {n, plural, one {zone} other {zones}} where one side dominated 3 or more prices in a row: the colored bands.",
+    "noZones": "In this session no side dominated 3 prices in a row.",
+    "value": "Value area: <b>{bottom}</b> to <b>{top}</b>.",
+    "inferred": "(read from the trades)"
+  },
+  "settings": {
+    "title": "Order flow",
+    "subtitle": "{symbol} · remembered per asset",
+    "layers": "Layers",
+    "xray": "X-ray",
+    "heat": "Heatmap",
+    "bigTrades": "Large trades",
+    "profile": "Profile and value area",
+    "sessions": "Sessions · HVN/LVN",
+    "sessionMode": "Sessions",
+    "sessionModeSessions": "Asia · London · New York · Close",
+    "sessionModeDay": "Day (UTC)",
+    "sessionsHelp": "One profile per session (UTC hours), left to right: its POC, value area, HVN and LVN. A POC that nothing crossed later keeps going to the right. It describes what happened: it is not a recommendation.",
+    "deltaStrips": "Delta and cumulative",
+    "iceberg": "Icebergs",
+    "walls": "Book walls",
+    "lens": "Magnifier",
+    "bin": "Price step",
+    "binAuto": "Automatic",
+    "binHelp": "Automatic: every row stays at least 9 px tall at your zoom.",
+    "imbalance": "Imbalance",
+    "imbalanceHelp": "A side with {pct} or more of the other on the diagonal lights up.",
+    "heatMap": "Heatmap",
+    "heatContrast": "Contrast",
+    "heatContrastHelp": "More contrast: small orders stay almost black and only large ones glow.",
+    "heatSaturation": "Saturation",
+    "heatSaturationHelp": "The size at which an order reaches the brightest color: 100% = the largest in view; lower = more walls glow.",
+    "heatMinFilter": "Minimum filter",
+    "heatMinFilterHelp": "Hides orders below this % of the brightest color.",
+    "heatScale": "Scale",
+    "heatScaleAuto": "Auto",
+    "heatScaleFixed": "Fixed",
+    "heatScaleHelp": "Auto follows what you see. Fixed freezes when you pick it and doesn't change as you pan or zoom.",
+    "bigTrade": "Large trade from",
+    "bigTradeDefault": "Default ({usd})",
+    "turnOff": "Turn off for {symbol}",
+    "close": "Close",
+    "help": "Sells on the left, buys on the right, per price step. What glows is an imbalance; the violet box is the candle's most traded price. It describes what happened: it is not a recommendation.",
+    "howToRead": "How to read it"
+  },
+  "unavailable": {
+    "title": "{symbol} has no order flow yet",
+    "body": "For now these 10 pairs have it:",
+    "open": "Open {name}"
+  },
+  "marks": {
+    "iceberg": "Iceberg",
+    "absorption": "Absorption",
+    "sweep": "Sweep",
+    "wallStanding": "Wall standing",
+    "wallFilled": "Wall filled",
+    "wallPulled": "Wall pulled",
+    "shown": "What it showed",
+    "levels": "Price levels",
+    "fromBook": "Checked against the book",
+    "fromTape": "Read from the trades"
+  },
+  "legend": {
+    "noData": "No history yet",
+    "sourceMismatch": "Candles are not futures",
+    "emptySession": "No trades this session",
+    "unsupportedType": "Switch to candles for order flow",
+    "showFooter": "Show the order flow sentences",
+    "hideFooter": "Hide the order flow sentences"
+  },
+  "tape": {
+    "noBook": "On-chain pools have no order book: no heatmap, walls or icebergs here. Everything comes from the trade tape.",
+    "attribution": "Data by CoinGecko API",
+    "source": "On-chain tape · CoinGecko · {tf} candles",
+    "phoenixBook": "The order book comes from Phoenix (Solana perpetual): heatmap, walls and icebergs. The on-chain pool has no book; the Phoenix price can differ slightly from the pool.",
+    "bookAttribution": "Book: Phoenix",
+    "coverageGap": "The on-chain tape covers these candles only in part: it fills them from the moment it started reading trades. 1m and 5m fill first.",
+    "coverageGapShort": "Tape covers these candles in part"
+  },
+  "sessions": {
+    "untouchedPoc": "Untouched POC",
+    "hvn": "HVN",
+    "lvn": "LVN",
+    "asia": "Asia",
+    "london": "London",
+    "newYork": "New York",
+    "close": "Close",
+    "day": "Day (UTC)"
+  },
+  "gamma": {
+    "layer": "Gamma (GEX)",
+    "help": "Deribit options: gamma flip, call wall and put wall for {asset}. It describes how options are positioned; it is not a forecast.",
+    "title": "GEX",
+    "callWall": "Call wall",
+    "putWall": "Put wall",
+    "flip": "Flip",
+    "attribution": "Gamma: Deribit options",
+    "stale": "data from {min} min ago",
+    "unavailable": "Deribit gamma is not available right now."
+  }
+}

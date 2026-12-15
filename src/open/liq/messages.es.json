@@ -1,0 +1,16 @@
+{
+  "toggle": "Mapa de liquidaciones",
+  "toggleShort": "Mapa liq.",
+  "toggleOn": "Ocultar mapa de liquidaciones",
+  "toggleUnavailable": "Mapa de liquidaciones: solo para BTC, ETH, SOL, BNB y XRP",
+  "legendTitle": "Estimado · US$",
+  "legendInfo": "Cómo se estima",
+  "modelNote": "Estimación, no posiciones reales: el interés abierto actual de los perpetuos USDT se reparte en los precios donde hubo volumen en los últimos 7 días, con apalancamientos de 5x a 100x, y entre largos y cortos según el funding. Los niveles que el precio ya cruzó se quitan.",
+  "sources": "Datos: derivados de CoinGecko · {venues}",
+  "loading": "Cargando estimado…",
+  "unavailable": "Estimado no disponible por ahora",
+  "outOfRange": "Sin estimado para este período",
+  "tooltipLongs": "Liquidaciones de largos est.",
+  "tooltipShorts": "Liquidaciones de cortos est.",
+  "tooltipAt": "en {price}"
+}

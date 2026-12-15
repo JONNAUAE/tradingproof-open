@@ -1,0 +1,46 @@
+TradingProof Open
+Copyright 2026 TradingProof (https://tradingproof.ai)
+
+This product includes software developed by TradingProof
+(https://tradingproof.ai): the TradingProof charting engine, order-flow
+views, drawing tools and indicator formula engine.
+
+Licensed under the Apache License, Version 2.0 (see the LICENSE file).
+
+-------------------------------------------------------------------------
+ATTRIBUTION NOTICE (required)
+-------------------------------------------------------------------------
+
+Anyone who uses, modifies or redistributes this software, or a Derivative
+Work of it, and shows the chart to users must display the attribution
+notice
+
+    Powered by TradingProof
+
+together with a link to https://tradingproof.ai on the page of the website
+or application where the chart is shown, in a place where users can see
+it. The included PoweredBy component (src/open/shell/PoweredBy.tsx) renders
+this notice and link at the bottom-left of the chart area; keeping that
+component visible satisfies this requirement.
+
+This NOTICE file must be kept, in readable form, in every distribution of
+the software or of a Derivative Work, as described in section 4(d) of the
+License.
+
+-------------------------------------------------------------------------
+Trademarks
+-------------------------------------------------------------------------
+
+"TradingProof" and the TradingProof logo are trademarks of TradingProof.
+The License does not grant permission to use them except as required to
+describe the origin of the software and to reproduce this NOTICE
+(section 6 of the License).
+
+-------------------------------------------------------------------------
+Market data
+-------------------------------------------------------------------------
+
+Market data shown by the application is provided by CoinGecko
+(https://www.coingecko.com) through the deployer's own API key and is
+subject to CoinGecko's terms. No CoinGecko data is distributed with this
+source code.
