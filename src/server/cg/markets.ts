@@ -11,9 +11,10 @@
 // Pure readers are exported for tests; fetchers go through the shared client cache.
 // ═══════════════════════════════════════════════════════════════════
 
-import type { MarketItem, MarketsResponse } from '@/open/contracts'
-import { encodeOpenSymbol } from '@/open/symbols'
+import type { MarketItem, MarketsResponse, PairAvailability, PairQuote } from '@/open/contracts'
+import { encodeOpenSymbol, pairLabel, quoteFor, type OpenSymbol } from '@/open/symbols'
 import type { CgClient } from './client'
+import { pairPools } from './pairs'
 
 const enc = encodeURIComponent
 const num = (v: unknown): number | null => {
@@ -360,12 +361,19 @@ async function liquidityOf(client: CgClient, wanted: ReadonlyArray<{ network: st
   return out
 }
 
-function coinItem(row: CoinMarketRow, chosen: { network: string; address: string; liquidityUsd: number } | null): MarketItem {
+/**
+ * A coin row ⇒ item. `quote` (Top 100): a coin charted on-chain becomes its pair against that
+ * stablecoin (`BTC/USDT`); the client swaps USDT ⇄ USDC with withPairQuote.
+ */
+function coinItem(row: CoinMarketRow, chosen: { network: string; address: string; liquidityUsd: number } | null, quote: PairQuote | null = null): MarketItem {
+  const base = row.symbol.toUpperCase()
+  const q = chosen && quote ? quoteFor(base, quote) : null
   const id = chosen
-    ? encodeOpenSymbol({ kind: 'onchain', network: chosen.network, address: chosen.address })
+    ? encodeOpenSymbol({ kind: 'onchain', network: chosen.network, address: chosen.address, ...(q ? { quote: q } : {}) })
     : encodeOpenSymbol({ kind: 'coin', coinId: row.id })
   return {
-    id, ticker: row.symbol.toUpperCase(), name: row.name,
+    id, ticker: pairLabel(base, q), name: row.name,
+    ...(q ? { quote: q, baseTicker: base } : {}),
     network: chosen?.network ?? null, address: chosen?.address ?? null, coinId: row.id, image: row.image,
     priceUsd: row.price, change24hPct: row.change24h, volume24hUsd: row.volume, marketCapUsd: row.marketCap,
     liquidityUsd: chosen?.liquidityUsd ?? null, rank: row.rank, hasOrderFlow: chosen !== null,
@@ -373,7 +381,7 @@ function coinItem(row: CoinMarketRow, chosen: { network: string; address: string
 }
 
 /** Maps coin rows to items (on-chain where liquid). `perCoin` = candidates checked per coin. */
-async function mapCoins(client: CgClient, rows: CoinMarketRow[], perCoin: number, maxCalls: number): Promise<MarketItem[]> {
+async function mapCoins(client: CgClient, rows: CoinMarketRow[], perCoin: number, maxCalls: number, quote: PairQuote | null = null): Promise<MarketItem[]> {
   let index: Awaited<ReturnType<typeof platformIndex>> | null = null
   try {
     index = await platformIndex(client)
@@ -390,7 +398,7 @@ async function mapCoins(client: CgClient, rows: CoinMarketRow[], perCoin: number
     } catch {
       chosen = null
     }
-    return coinItem(r, chosen)
+    return coinItem(r, chosen, quote)
   })
 }
 
@@ -398,7 +406,8 @@ export async function topList(client: CgClient): Promise<MarketItem[]> {
   const body = await client.coins('/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=24h', { ttlMs: 60_000 })
   const rows = readCoinMarkets(body)
   const pro = client.plan() === 'pro'
-  return mapCoins(client, rows, pro ? 4 : 1, pro ? 30 : 6)
+  // Top 100 = pairs, USDT by default (the client remembers USDT / USDC per user).
+  return mapCoins(client, rows, pro ? 4 : 1, pro ? 30 : 6, 'USDT')
 }
 
 // ─── Search ──────────────────────────────────────────────────────────
@@ -462,6 +471,21 @@ export async function searchList(client: CgClient, q: string): Promise<MarketIte
 
 // ─── One asset ───────────────────────────────────────────────────────
 
+/** Native coins charted through a wrapped on-chain token (COIN_OVERRIDES): their ticker and name. */
+const NATIVE_NAMES: Readonly<Record<string, readonly [string, string]>> = {
+  bitcoin: ['BTC', 'Bitcoin'], ethereum: ['ETH', 'Ethereum'], solana: ['SOL', 'Solana'], binancecoin: ['BNB', 'BNB'],
+}
+
+/** The native coin a wrapped token stands for in the Top 100 (WBTC/cbBTC -> bitcoin), or null. Pure. */
+export function nativeCoinFor(network: string, address: string): string | null {
+  const addr = address.toLowerCase()
+  for (const [coinId, list] of Object.entries(COIN_OVERRIDES)) {
+    if (list === 'coin' || !NATIVE_NAMES[coinId]) continue
+    if (list.some((t) => t.network === network && t.address.toLowerCase() === addr)) return coinId
+  }
+  return null
+}
+
 /** /networks/{net}/tokens/{addr}?include=top_pools ⇒ item. Pure. */
 export function readTokenAsset(body: unknown, network: string, address: string): MarketItem | null {
   const a = (body as { data?: { attributes?: Record<string, unknown> } })?.data?.attributes
@@ -482,13 +506,39 @@ export function readTokenAsset(body: unknown, network: string, address: string):
     volume24hUsd: num((a.volume_usd as Record<string, unknown> | undefined)?.h24),
     marketCapUsd: num(a.market_cap_usd) ?? num(a.fdv_usd), liquidityUsd: num(a.total_reserve_in_usd),
     rank: null, hasOrderFlow: true,
+    // A wrapped token opened by link reads as its coin (WBTC -> BTC), like the Top 100 row.
+    ...nativeOverride(network, address),
   }
 }
 
-export async function assetItem(client: CgClient, sym: { kind: 'onchain'; network: string; address: string } | { kind: 'coin'; coinId: string }): Promise<MarketItem | null> {
+function nativeOverride(network: string, address: string): Partial<MarketItem> {
+  const coinId = nativeCoinFor(network, address)
+  if (!coinId) return {}
+  const [ticker, name] = NATIVE_NAMES[coinId]
+  return { ticker, name, coinId }
+}
+
+/** A token item read as one of its pairs (pure): pair id, `WBTC/USDT` label, the pools per quote. */
+export function asPairItem(item: MarketItem, quote: PairQuote, pairs: PairAvailability): MarketItem {
+  if (!item.network || !item.address) return item
+  const base = item.ticker.replace(/\/(USDT|USDC)$/i, '')
+  return {
+    ...item,
+    id: encodeOpenSymbol({ kind: 'onchain', network: item.network, address: item.address, quote }),
+    ticker: pairLabel(base, quote), quote, baseTicker: base, pairs,
+    // The pair's own liquidity and volume (its pools), not the token's.
+    liquidityUsd: pairs[quote].reduce((s, p) => s + p.liquidityUsd, 0),
+    volume24hUsd: pairs[quote].reduce((s, p) => s + p.volume24hUsd, 0),
+    hasOrderFlow: pairs[quote].length > 0,
+  }
+}
+
+export async function assetItem(client: CgClient, sym: OpenSymbol): Promise<MarketItem | null> {
   if (sym.kind === 'onchain') {
     const body = await client.onchain(`/networks/${enc(sym.network)}/tokens/${enc(sym.address)}?include=top_pools`, { ttlMs: 60_000 })
-    return readTokenAsset(body, sym.network, sym.address)
+    const item = readTokenAsset(body, sym.network, sym.address)
+    if (!item || !sym.quote) return item
+    return asPairItem(item, sym.quote, (await pairPools(client, sym.network, sym.address)).pools)
   }
   const rows = readCoinMarkets(await client.coins(`/coins/markets?vs_currency=usd&ids=${enc(sym.coinId)}&price_change_percentage=24h`, { ttlMs: 60_000 }))
   return rows[0] ? coinItem(rows[0], null) : null

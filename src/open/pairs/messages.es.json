@@ -1,0 +1,28 @@
+{
+  "pair": {
+    "groupLabel": "Dólar digital del par",
+    "switchTo": "Ver {pair}",
+    "noPools": "{pair} no existe: CoinGecko no lista pools de {token} contra {quote}.",
+    "noPoolsShort": "Sin pools {quote}",
+    "loading": "Buscando pools…",
+    "pools": "{count, plural, one {# pool} other {# pools}}",
+    "poolsTitle": "Pools que entran en el order flow de {pair}",
+    "morePools": "+{count} más",
+    "switched": "{wanted} no tiene pools: se muestra {shown}."
+  },
+  "sort": {
+    "label": "Orden por volumen de 24 h",
+    "rank": "Ranking",
+    "desc": "Más operados",
+    "asc": "Menos operados",
+    "hint": "Cambiar el orden: {next}"
+  },
+  "wallets": {
+    "title": "Apoya el proyecto",
+    "copy": "Copiar la dirección de {chain}",
+    "copied": "Copiada",
+    "copyFailed": "No se pudo copiar",
+    "showQr": "Ver QR y enlace de billetera",
+    "hideQr": "Ocultar QR"
+  }
+}

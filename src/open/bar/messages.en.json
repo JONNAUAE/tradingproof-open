@@ -1,0 +1,9 @@
+{
+  "usdLabel": "Session in US$",
+  "usdHelp": "Buys and sells of the candles on screen: buy volume × close and sell volume × close.",
+  "buys": "Buys",
+  "sells": "Sells",
+  "dataBy": "Data by",
+  "appMenu": "More app options",
+  "dockCoin": "Coin"
+}

@@ -23,6 +23,7 @@ import { createXrayPaintState, pxPerPriceAt, setXrayIntroFrameRequest, DAY_MS, x
 import { createXrayDetailState, paintXrayDetail, type DetailInputs } from '@/lib/orderflow2/render/detail';
 import { buildMarks, createMarksState, markRowsAt, paintMarks, type MarksOn, type OfMark } from '@/lib/orderflow2/render/marks';
 import { markXraySummary, setXraySummary, summarize, EMPTY_SUMMARY } from '@/lib/orderflow2/render/summary';
+import { sessionUsd, setSessionUsd } from '@/open/bar/sessionUsd';
 import { ofLocaleOf, priceDigits } from '@/lib/orderflow2/render/format';
 import { getActiveXrayState, lensWanted, noteXrayCandleColors, setActiveXrayState } from '@/lib/orderflow2/render/shared';
 export function ofUnitFor(symbol: string, locale: 'es' | 'en'): string {
@@ -200,7 +201,12 @@ export function XrayLayer() {
         if (!on)
             return;
         setXrayIntroFrameRequest(requestCoreRedraw);
-        const makeSummary = () => summarize(symbolRef.current, st.model, st.view, st.painted.reason);
+        const makeSummary = () => {
+            const out = summarize(symbolRef.current, st.model, st.view, st.painted.reason);
+            const usd = out.hasData && st.model ? sessionUsd(st.model.candles, st.view.first, st.view.last) : { buyUsd: 0, sellUsd: 0 };
+            setSessionUsd({ symbol: out.symbol, ...usd });
+            return out;
+        };
         st.onViewChange = () => markXraySummary(makeSummary);
         const off = setCoreCandlePainter({
             id: 'of2_xray',

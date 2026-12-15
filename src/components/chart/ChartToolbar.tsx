@@ -74,9 +74,10 @@ const CHART_TYPES: {
 export interface ChartToolbarProps {
     onMobileWatchlistToggle?: () => void;
     extraControls?: ReactNode;
+    menuExtra?: (close: () => void) => ReactNode;
 }
 const TOOLBAR_KEY_IDS = ['panel.indicators', 'panel.strategy'] as const;
-export function ChartToolbar({ onMobileWatchlistToggle, extraControls }: ChartToolbarProps = {}) {
+export function ChartToolbar({ onMobileWatchlistToggle, extraControls, menuExtra }: ChartToolbarProps = {}) {
     const phoneTfCap = extraControls ? MOBILE_VISIBLE_COUNT - 2 : undefined;
     const { symbol, setSymbol: setChartSymbol, timeframe, chartType, setChartType: setMainChartType, indicatorPanelOpen, setIndicatorPanelOpen, strategyPanelOpen, setStrategyPanelOpen, setStrategyPanelTab, orderBookOpen, alertsPanelOpen, aiEnabled, aiAnalysis, liveCandle, candles, logScale, setLogScale, percentScale, setPercentScale, chartSettingsOpen, setChartSettingsOpen, } = useChartStore();
     const toolbarKeys = useHotkeyLabels(TOOLBAR_KEY_IDS);
@@ -375,6 +376,7 @@ export function ChartToolbar({ onMobileWatchlistToggle, extraControls }: ChartTo
                   </button>))}
                 
                 <OrderFlow2Slot where="menu" onDone={() => setMoreOpen(false)}/>
+                {menuExtra?.(() => setMoreOpen(false))}
               </div>
             </>)}
         </div>
@@ -563,7 +565,8 @@ export function ChartToolbar({ onMobileWatchlistToggle, extraControls }: ChartTo
         </button>
 
         
-        <ToolbarPrefs />
+        
+        <div data-ui="top.prefs" className="contents"><ToolbarPrefs /></div>
         </ToolbarMoreSet>
 
         

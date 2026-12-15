@@ -10,9 +10,13 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocale, useTranslations } from 'next-intl'
-import { Flame, Info, PanelRightClose, RefreshCw, Search, Trophy, TriangleAlert, WifiOff, X, ChartCandlestick } from 'lucide-react'
-import type { MarketItem } from '../contracts'
+import { ArrowDownWideNarrow, ArrowUpNarrowWide, ListOrdered, Flame, Info, PanelRightClose, RefreshCw, Search, Trophy, TriangleAlert, WifiOff, X, ChartCandlestick } from 'lucide-react'
+import type { MarketItem, PairQuote } from '../contracts'
 import { openAsset } from '../registry'
+import { pairQuoteOf, withPairQuote } from '../symbols'
+import { DEFAULT_QUOTE, QUOTES, VOLUME_SORTS, applyQuote, itemWithQuote, nextVolumeSort, sortByVolume, type VolumeSort } from '../pairs/logic'
+import { PairBar } from '../pairs/PairBar'
+import { DonateStrip } from './DonateCard'
 import { changeDirection, formatChangePct, formatCompactUsd, formatPrice, type ShellLocale } from './format'
 import { isSearchable, normalizeQuery, rankLocalMatches, SEARCH_MIN_CHARS, uniqueById } from './search'
 import { visibleRange } from './virtual'
@@ -53,6 +57,11 @@ const CSS = `${BASE_CSS}
 .tpo-mk-tab[aria-selected="true"]{color:#fff;background:var(--nx-accent-fill)}
 .tpo-mk-sub{display:flex;align-items:center;gap:6px;min-height:16px;font-size:11px;color:var(--nx-text-muted)}
 .tpo-mk-sub .tpo-mk-warn{color:${INK.amber}}
+.tpo-mk-sub>span:first-child{flex:1;min-width:0}
+.tpo-mk-sort{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:600;
+  color:var(--nx-text-secondary);border:1px solid var(--nx-glass-border)}
+.tpo-mk-sort:hover{color:var(--nx-text-primary);border-color:var(--nx-accent-blue)}
+.tpo-mk-sort[data-on="true"]{color:${INK.violet};border-color:color-mix(in srgb,var(--nx-accent-blue) 55%,transparent)}
 .tpo-mk-cols{display:grid;grid-template-columns:28px minmax(0,1fr) 86px 58px;gap:8px;padding:6px 10px 4px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--nx-text-muted)}
 .tpo-mk-cols span:nth-child(n+3){text-align:right}
 .tpo-mk-scroll{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
@@ -69,7 +78,9 @@ const CSS = `${BASE_CSS}
 .tpo-mk-id{min-width:0;display:flex;flex-direction:column;gap:2px}
 .tpo-mk-l1{display:flex;align-items:center;gap:5px;min-width:0}
 .tpo-mk-ticker{font-weight:650;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tpo-mk-name{font-size:11.5px;color:var(--nx-text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpo-mk-pair{overflow:visible;text-overflow:clip}
+.tpo-mk-quote{font-size:11px;font-weight:600;color:var(--nx-text-muted)}
+.tpo-mk-name{min-width:0;font-size:11.5px;color:var(--nx-text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tpo-mk-of{flex-shrink:0;display:inline-flex;align-items:center;height:15px;padding:0 4px;border-radius:4px;font-size:9.5px;font-weight:800;letter-spacing:.06em;
   color:${INK.violet};background:color-mix(in srgb,var(--nx-accent-blue) 15%,transparent);border:1px solid color-mix(in srgb,var(--nx-accent-blue) 45%,transparent)}
 .tpo-mk-num{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0;font-size:12.5px;white-space:nowrap}
@@ -154,12 +165,27 @@ export function MarketsPanel({
     writePref('markets_tab', next)
   }, [])
 
+  // Top 100 pairs: USDT or USDC, remembered. Volume order: ranking / most / least traded, remembered.
+  const [quote, setQuote] = useState<PairQuote>(DEFAULT_QUOTE)
+  useEffect(() => setQuote(readPref('pair_quote', DEFAULT_QUOTE, QUOTES)), [])
+  const [sort, setSort] = useState<VolumeSort>('rank')
+  useEffect(() => setSort(readPref('markets_sort', 'rank', VOLUME_SORTS)), [])
+  const cycleSort = useCallback(() => {
+    setSort((s) => {
+      const next = nextVolumeSort(s)
+      writePref('markets_sort', next)
+      return next
+    })
+  }, [])
+
   const [query, setQuery] = useState('')
   const searching = normalizeQuery(query).length > 0
 
   const doFetch = fetcher ?? ((input: string, init?: RequestInit) => fetch(input, init))
   const trending = useMarketList('trending', tab === 'trending' && !searching, doFetch)
-  const top = useMarketList('top', tab === 'top' && !searching, doFetch)
+  const topRaw = useMarketList('top', tab === 'top' && !searching, doFetch)
+  const topItems = useMemo(() => (topRaw.items ? applyQuote(topRaw.items, quote) : null), [topRaw.items, quote])
+  const top = useMemo(() => ({ ...topRaw, items: topItems }), [topRaw, topItems])
   const search = useMarketSearch(query, doFetch)
 
   const [sheetOpenState, setSheetOpenState] = useState(false)
@@ -182,7 +208,32 @@ export function MarketsPanel({
   )
 
   const loadedRows = useMemo(() => uniqueById(trending.items ?? [], top.items ?? []), [trending.items, top.items])
-  const selectedItem = useMemo(() => loadedRows.find((r) => r.id === selectedId) ?? null, [loadedRows, selectedId])
+  const selectedItem = useMemo(() => {
+    if (!selectedId) return null
+    const exact = loadedRows.find((r) => r.id === selectedId)
+    if (exact) return exact
+    // The chart may show the other quote of a listed pair (a fallback or a shared link).
+    const q = pairQuoteOf(selectedId)
+    if (!q) return null
+    const baseId = withPairQuote(selectedId, null)
+    const row = loadedRows.find((r) => pairQuoteOf(r.id) && withPairQuote(r.id, null) === baseId)
+    return row ? itemWithQuote(row, q) : null
+  }, [loadedRows, selectedId])
+
+  const switchQuote = useCallback(
+    (q: PairQuote, remember: boolean) => {
+      if (remember) {
+        setQuote(q)
+        writePref('pair_quote', q)
+      }
+      if (!selectedItem) return
+      const next = itemWithQuote(selectedItem, q)
+      if (next.id === selectedItem.id) return
+      openAsset(next)
+      onSelect?.(next)
+    },
+    [selectedItem, onSelect],
+  )
 
   const body = (
     <MarketsBody
@@ -200,6 +251,9 @@ export function MarketsPanel({
       onClose={asSheet ? () => setSheetOpen(false) : undefined}
       onHide={asSheet ? undefined : onHide}
       autoFocusSearch={asSheet}
+      sort={sort}
+      onCycleSort={cycleSort}
+      pairBar={selectedItem && pairQuoteOf(selectedItem.id) ? <PairBar item={selectedItem} onQuote={switchQuote} fetcher={doFetch} /> : null}
     />
   )
 
@@ -274,9 +328,14 @@ interface BodyProps {
   onClose?: () => void
   onHide?: () => void
   autoFocusSearch: boolean
+  sort: VolumeSort
+  onCycleSort: () => void
+  /** Pair strip of the asset on the chart (null when it is not a pair). */
+  pairBar: ReactNode
 }
 
-function MarketsBody({ t, locale, tab, onTab, query, onQuery, list, search, loadedRows, selectedId, onSelect, onClose, onHide, autoFocusSearch }: BodyProps) {
+function MarketsBody({ t, locale, tab, onTab, query, onQuery, list, search, loadedRows, selectedId, onSelect, onClose, onHide, autoFocusSearch, sort, onCycleSort, pairBar }: BodyProps) {
+  const tp = useTranslations('openPairs.sort')
   const [infoOpen, setInfoOpen] = useState(false)
   const infoId = useId()
   const tabsId = useId()
@@ -319,7 +378,7 @@ function MarketsBody({ t, locale, tab, onTab, query, onQuery, list, search, load
       view = 'loading'
     }
   } else {
-    rows = list.items
+    rows = list.items ? sortByVolume(list.items, sort) : null
     if (rows === null) {
       view = list.error ? 'error' : 'loading'
       errorKind = list.error
@@ -440,8 +499,22 @@ function MarketsBody({ t, locale, tab, onTab, query, onQuery, list, search, load
             <span>
               {ageS < 10 ? t('updatedJustNow') : t('updatedAgo', { seconds: ageS })} · {t('refreshEvery')}
             </span>
+          ) : <span />}
+          {!inSearch ? (
+            <button
+              type="button"
+              className="tpo-mk-sort tpo-btn"
+              data-on={sort !== 'rank'}
+              onClick={onCycleSort}
+              aria-label={`${tp('label')}: ${tp(sort)}. ${tp('hint', { next: tp(nextVolumeSort(sort)) })}`}
+              title={`${tp('label')} · ${tp('hint', { next: tp(nextVolumeSort(sort)) })}`}
+            >
+              {sort === 'desc' ? <ArrowDownWideNarrow size={13} aria-hidden /> : sort === 'asc' ? <ArrowUpNarrowWide size={13} aria-hidden /> : <ListOrdered size={13} aria-hidden />}
+              {tp(sort)}
+            </button>
           ) : null}
         </div>
+        {pairBar}
       </div>
 
       {view === 'rows' && rows ? (
@@ -474,6 +547,7 @@ function MarketsBody({ t, locale, tab, onTab, query, onQuery, list, search, load
           {view === 'error' && errorKind ? <ErrorState t={t} kind={errorKind} onRetry={retry} /> : null}
         </div>
       )}
+      <DonateStrip />
     </>
   )
 }
@@ -540,21 +614,36 @@ function Row({ item, t, locale, selected, onSelect }: { item: MarketItem; t: T; 
   const change = formatChangePct(item.change24hPct, locale)
   const volume = formatCompactUsd(item.volume24hUsd, locale)
   const dir = changeDirection(item.change24hPct)
+  const pairMatch = item.quote ? /^(.*)\/(USDT|USDC)$/.exec(item.ticker) : null
+  const pair = pairMatch ? { base: pairMatch[1], quote: pairMatch[2] } : null
   const label = `${t('rowLabel', { ticker: item.ticker, name: item.name, price, change, volume })}${item.hasOrderFlow ? ` ${t('rowLabelOf')}` : ''}${selected ? ` ${t('selected')}.` : ''}`
   return (
     <button type="button" className="tpo-mk-row tpo-btn" aria-current={selected ? 'true' : undefined} aria-label={label} onClick={() => onSelect(item)}>
       <Logo src={item.image} ticker={item.ticker} />
-      <span className="tpo-mk-id" aria-hidden>
-        <span className="tpo-mk-l1">
-          <span className="tpo-mk-ticker">{item.ticker}</span>
-          {item.hasOrderFlow ? (
-            <span className="tpo-mk-of" title={t('ofTooltip')}>
-              {t('ofBadge')}
-            </span>
-          ) : null}
+      {pair ? (
+        // Pairs: the full "BTC/USDT" on the first line, the OF badge next to the name.
+        <span className="tpo-mk-id" aria-hidden>
+          <span className="tpo-mk-l1">
+            <span className="tpo-mk-ticker tpo-mk-pair">{pair.base}<span className="tpo-mk-quote">/{pair.quote}</span></span>
+          </span>
+          <span className="tpo-mk-l1">
+            {item.hasOrderFlow ? <span className="tpo-mk-of" title={t('ofTooltip')}>{t('ofBadge')}</span> : null}
+            <span className="tpo-mk-name">{item.name}</span>
+          </span>
         </span>
-        <span className="tpo-mk-name">{item.name}</span>
-      </span>
+      ) : (
+        <span className="tpo-mk-id" aria-hidden>
+          <span className="tpo-mk-l1">
+            <span className="tpo-mk-ticker">{item.ticker}</span>
+            {item.hasOrderFlow ? (
+              <span className="tpo-mk-of" title={t('ofTooltip')}>
+                {t('ofBadge')}
+              </span>
+            ) : null}
+          </span>
+          <span className="tpo-mk-name">{item.name}</span>
+        </span>
+      )}
       <span className="tpo-mk-num tpo-mono font-mono" aria-hidden>
         <span>{price}</span>
         <small className={dir === 'up' ? 'tpo-mk-up' : dir === 'down' ? 'tpo-mk-down' : 'tpo-mk-flat'}>{change}</small>

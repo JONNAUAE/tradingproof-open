@@ -21,7 +21,7 @@
 // symbol → the first trending token from /api/open/markets. When the list cannot be loaded the
 // dashboard says so and retries (button, and by itself every 15 s).
 // ═══════════════════════════════════════════════════════════════════
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { cloneElement, isValidElement, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { PanelBottomClose, PanelBottomOpen, PanelRightClose, PanelRightOpen, RefreshCw, TriangleAlert, X } from 'lucide-react'
 import { TF_MS } from '@tp/types'
@@ -51,6 +51,7 @@ import {
 } from './registry'
 import { setOpenChartContainer, setOpenChartSeriesReader, subscribeOpenChartView } from './chartBridge'
 import { OpenOrderFlowLayers } from './OpenOrderFlowLayers'
+import { HeaderMenuItems } from './shell/Header'
 import { assetLinkState, withAssetParam } from './assetLink'
 import { bootFailureKey, classifyFailure, readMarketsItems, type BootFailureKey } from './shell/errors'
 
@@ -371,8 +372,6 @@ function OpenDashboardFrame({ header, right, bottom, chartOverlay, brandBadge, t
   const rightIsRender = typeof right === 'function'
   useTouchMenuDismiss({ active: sheetOpen && !rightIsRender, ownSelector: '[data-open-slot="right-sheet"]', onDismiss: () => setSheetOpen(false) })
 
-  // The desktop bottom bar TradingChart portals into (ranges, time zone, % / LOG / A).
-  const bottomBarRef = useCallback((el: HTMLDivElement | null) => { useFrameSlots.getState().setSlot('bottomBar', el) }, [])
   const chartColumnRef = useCallback((el: HTMLDivElement | null) => { useFrameSlots.getState().setSlot('chartColumn', el) }, [])
 
   // View bridge: overlays read the chart transform relative to the chart card.
@@ -391,12 +390,36 @@ function OpenDashboardFrame({ header, right, bottom, chartOverlay, brandBadge, t
   const hideRight = useCallback(() => setRightOpen(false), [])
   const rightNode: ReactNode = typeof right === 'function' ? right({ phone: !isDesktop, sheetOpen, setSheetOpen, hide: hideRight }) : right
 
+  // One bar on top: the chart toolbar (and, on desktop, the order flow reading) goes inside the header's
+  // middle slot, so nothing stacks above the chart. A header that is not an element keeps its own row.
+  const headerMerges = isValidElement<{ children?: ReactNode }>(header)
+  const toolbar = (
+    <ChartToolbar
+      onMobileWatchlistToggle={() => setSheetOpen((v) => !v)}
+      extraControls={toolbarExtra}
+      // Phone: the header's app actions join the toolbar's «⋯» (one overflow button in the one bar).
+      menuExtra={headerMerges && !isDesktop ? (close) => <HeaderMenuItems close={close} /> : undefined}
+    />
+  )
+  const barReading = !frame0212 && isDesktop ? <OrderFlow2Slot where="header" /> : null
+  const mergedHeader = headerMerges && isValidElement<{ children?: ReactNode }>(header)
+    ? cloneElement(header, undefined, <>{toolbar}{barReading}</>)
+    : null
+
   return (
-    <div className="flex flex-col h-[100dvh] overflow-hidden gap-1.5 p-1.5 nx-frame-glass-bg">
-      {header && <div data-open-slot="header" className="flex-shrink-0">{header}</div>}
+    <div className="tpo-frame flex flex-col h-[100dvh] overflow-hidden nx-frame-glass-bg">
+      {mergedHeader
+        ? <div data-open-slot="header" className="tpo-topbar flex-shrink-0">{mergedHeader}</div>
+        : (
+          <>
+            {header && <div data-open-slot="header" className="flex-shrink-0">{header}</div>}
+            {toolbar}
+            {barReading}
+          </>
+        )}
 
       {linkFailed && (
-        <div role="status" className="flex-shrink-0 flex items-center gap-2 rounded-lg nx-glass-panel px-3 py-1.5 text-xs text-[var(--nx-text-secondary)]">
+        <div role="status" className="flex-shrink-0 flex items-center gap-2 border-b border-[var(--nx-glass-border)] nx-glass-panel !rounded-none px-3 py-1 text-xs text-[var(--nx-text-secondary)]">
           <TriangleAlert size={14} className="flex-shrink-0 text-[var(--nx-accent-orange,#F59E0B)]" aria-hidden />
           <span className="flex-1 min-w-0">{t('boot.linkFailed')}</span>
           <button
@@ -411,11 +434,9 @@ function OpenDashboardFrame({ header, right, bottom, chartOverlay, brandBadge, t
         </div>
       )}
 
-      <ChartToolbar onMobileWatchlistToggle={() => setSheetOpen((v) => !v)} extraControls={toolbarExtra} />
-
-      <div className="flex flex-1 min-h-0 relative overflow-hidden gap-1.5">
+      <div className="flex flex-1 min-h-0 relative overflow-hidden">
         {isDesktop && (
-          <div role="group" aria-label={tc('frame.draw.label')} className="relative flex-shrink-0 flex flex-col">
+          <div role="group" aria-label={tc('frame.draw.label')} className="tpo-rail relative flex-shrink-0 flex flex-col border-r border-[var(--nx-glass-border)]">
             <DrawingRailContext.Provider value={true}>
               <DrawingToolbar />
             </DrawingRailContext.Provider>
@@ -423,13 +444,11 @@ function OpenDashboardFrame({ header, right, bottom, chartOverlay, brandBadge, t
         )}
 
         <div className="flex-1 flex flex-col min-w-0">
-          {!frame0212 && <OrderFlow2Slot where="header" />}
+          {/* Phone: the reading stays a slim row under the bar (it only shows with order flow on). */}
+          {!frame0212 && !isDesktop && <OrderFlow2Slot where="header" />}
           <div className="flex-1 min-h-0 relative">
-            <div
-              ref={cardRef}
-              className="absolute inset-1.5 rounded-xl overflow-hidden chart-container"
-              style={{ border: '1px solid var(--nx-glass-border)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.06), var(--nx-glass-shadow)' }}
-            >
+            {/* Edge to edge: no inset, no rounded card; the 1 px lines of the bar, rail and dock frame it. */}
+            <div ref={cardRef} className="absolute inset-0 overflow-hidden chart-container">
               <ChartErrorBoundary key={`${symbol}-${timeframe}`} fill>
                 <TradingChart />
               </ChartErrorBoundary>
@@ -449,20 +468,14 @@ function OpenDashboardFrame({ header, right, bottom, chartOverlay, brandBadge, t
             </div>
             {frame0212 && <OrderFlow2Slot where="footerFloat" />}
           </div>
-          {!frame0212 && <OrderFlow2Slot where="footer" />}
+          {!frame0212 && <div className="tpo-of-foot flex-shrink-0 empty:hidden"><OrderFlow2Slot where="footer" /></div>}
 
-          {mergedBottom && <div ref={chartColumnRef} aria-hidden data-frame-anchor="chart-bottom" className="flex-shrink-0 h-0 mx-1.5" />}
-          {isDesktop && !mergedBottom && (
-            <div
-              ref={bottomBarRef}
-              role="group"
-              aria-label={tc('frame.bottomBar.label')}
-              className="flex-shrink-0 flex items-center gap-1 mx-1.5 px-1.5 min-h-8 select-none"
-            />
-          )}
+          {mergedBottom && <div ref={chartColumnRef} aria-hidden data-frame-anchor="chart-bottom" className="flex-shrink-0 h-0" />}
+          {/* No separate bottom strip: without a bottomBar node TradingChart keeps the ranges, the clock and
+              % / LOG / A on its own time-axis row (as on the phone), so the chart keeps that height too. */}
           {/* A dock node brings its own tabs and folding; a list of tabs uses the built-in dock. */}
           {bottom != null && !isTabs(bottom)
-            ? <div data-open-slot="bottom" className="flex-shrink-0 min-h-0 flex flex-col rounded-xl overflow-hidden">{bottom}</div>
+            ? <div data-open-slot="bottom" className="flex-shrink-0 min-h-0 flex flex-col overflow-hidden">{bottom}</div>
             : <BottomDock bottom={bottom} />}
           {!isDesktop && <StatusBar />}
         </div>
@@ -470,7 +483,7 @@ function OpenDashboardFrame({ header, right, bottom, chartOverlay, brandBadge, t
         {/* Side panel — desktop column */}
         {isDesktop && (
           rightOpen ? (
-            <aside aria-label={t('panel.label')} data-open-slot="right" className={`relative w-[300px] flex-shrink-0 flex flex-col overflow-hidden ${rightIsRender ? 'rounded-xl' : 'nx-glass-panel'}`}>
+            <aside aria-label={t('panel.label')} data-open-slot="right" className={`relative w-[300px] flex-shrink-0 flex flex-col overflow-hidden border-l border-[var(--nx-glass-border)] ${rightIsRender ? '' : 'nx-glass-panel !rounded-none'}`}>
               {!rightIsRender && (
                 <button
                   type="button"
@@ -490,7 +503,7 @@ function OpenDashboardFrame({ header, right, bottom, chartOverlay, brandBadge, t
               onClick={() => setRightOpen(true)}
               title={t('panel.show')}
               aria-label={t('panel.show')}
-              className="flex-shrink-0 w-7 flex items-start justify-center pt-2 nx-glass-panel text-[var(--nx-text-secondary)] hover:text-[var(--nx-text-primary)]"
+              className="flex-shrink-0 w-7 flex items-start justify-center pt-2 border-l border-[var(--nx-glass-border)] bg-[var(--nx-glass-bg-strong)] text-[var(--nx-text-secondary)] hover:text-[var(--nx-text-primary)]"
             >
               <PanelRightOpen size={14} />
             </button>

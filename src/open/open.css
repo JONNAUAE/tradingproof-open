@@ -19,3 +19,83 @@
 [data-ui="menu.views"] {
   display: none !important;
 }
+
+/* ── One top bar: the chart toolbar lives inside the header's middle slot ───────────────────────────
+   The toolbar keeps its own logic (useToolbarFit hides labels by width, the phone «⋯» menu); here it
+   only loses its card chrome so the header's glass is the one surface. 1 px lines separate groups. */
+.tpo-topbar .tpo-hd-mid > [data-tour="top"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 0 2px !important;
+}
+/* Order flow reading (price, buys %, session delta, buys / sells in US$): one line at the end of the bar. */
+.tpo-topbar [data-of2-header] {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  align-self: stretch;
+  flex-wrap: nowrap !important;
+  column-gap: 12px !important;
+  padding: 0 4px 0 10px !important;
+  border: 0 !important;
+  border-left: 1px solid var(--nx-glass-border) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.tpo-topbar [data-of2-header] > div { flex-wrap: nowrap !important; column-gap: 12px !important; }
+/* In the bar the reading stays compact: the source line and the buyers-vs-sellers meter (the same
+   number as «Buys %») stay out, labels use their short form and never wrap. */
+.tpo-topbar [data-of2-header] > div:first-child > span,
+.tpo-topbar [data-of2-header] > div > [class~="md:flex"] { display: none !important; }
+.tpo-topbar [data-of2-header] small [class~="sm:inline"] { display: none !important; }
+.tpo-topbar [data-of2-header] small [class~="sm:hidden"] { display: inline !important; }
+.tpo-topbar [data-of2-header] > div:first-child { flex-shrink: 0; }
+/* With the reading in the bar the brand keeps only its icon (the name comes back when order flow is off). */
+@media (max-width: 1919px) {
+  .tpo-topbar:has([data-of2-header]) .tpo-hd-name,
+  .tpo-topbar:has([data-of2-header]) .tpo-hd-cg-by { display: none; }
+}
+/* Still short of room (≤ 1600 px with the reading): the heatmap switch keeps its icon and its tooltip. */
+@media (max-width: 1600px) {
+  .tpo-topbar:has([data-of2-header]) [data-ui="top.extra"] span.whitespace-nowrap { display: none; }
+}
+/* The header shows theme and language once; the toolbar's copy of the pair stays out of the one bar. */
+.tpo-topbar [data-ui="top.prefs"] { display: none !important; }
+.tpo-topbar [data-of2-header] small,
+.tpo-topbar [data-of2-header] strong { white-space: nowrap; }
+.tpo-topbar [data-of2-header] > div:first-child > b { font-size: 15px !important; line-height: 1.2; }
+.tpo-topbar [data-of2-header] small { line-height: 1.1; }
+.tpo-topbar [data-of2-header] strong { font-size: 12.5px; line-height: 1.2; }
+
+/* Order flow sentences under the chart: a flat strip with a 1 px top line, not a card with margins. */
+.tpo-of-foot > * {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border-width: 1px 0 0 !important;
+  box-shadow: none !important;
+}
+
+/* ── Drawing rail: slimmer (~36 px), flush with the left edge, no card ─────────────────────────────── */
+.tpo-rail [role="toolbar"][aria-orientation="vertical"] {
+  padding: 3px 2px !important;
+  width: auto !important;
+  min-width: 36px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.tpo-rail [role="toolbar"][aria-orientation="vertical"] [style*="width: 38px"] {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+/* Phone: the folded object-tree button sits above the range row instead of on top of 3Y / 5Y. */
+@media (max-width: 767px) { [data-nx-tree-open] { bottom: 76px !important; } }

@@ -9,8 +9,8 @@
 // ═══════════════════════════════════════════════════════════════════
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslations } from 'next-intl'
-import { Check, Copy, Heart, Wallet } from 'lucide-react'
-import { donationTargets, type DonationChain } from './donate'
+import { Check, Copy, Heart, QrCode, Wallet } from 'lucide-react'
+import { donationTargets, shortAddress, type DonationChain } from './donate'
 import { encodeQr, qrSvgPath } from './qr'
 import { BASE_CSS, INK } from './ui'
 
@@ -61,7 +61,7 @@ export interface DonateCardProps {
   btcAddress?: string
 }
 
-async function copyText(text: string): Promise<boolean> {
+export async function copyText(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text)
@@ -214,6 +214,98 @@ export function DonateCard({
           <span className="tpo-dn-note">{t('thanks')}</span>
         </div>
       </div>
+    </div>
+  )
+}
+
+// ─── Compact strip (end of the market list) ─────────────────────────
+// Both addresses shortened, one copy button each, and the full card (QR + wallet link)
+// only when asked for. It opens inside the strip, so it pushes the list up instead of
+// covering it.
+
+const STRIP_CSS = `${BASE_CSS}
+.tpo-ds{flex-shrink:0;display:flex;flex-direction:column;border-top:1px solid var(--nx-glass-border);background:var(--nx-glass-bg-strong);min-height:0}
+.tpo-ds-row{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 10px;min-width:0}
+.tpo-ds-title{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;font-size:10.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--nx-text-muted)}
+.tpo-ds-title svg{color:var(--nx-accent-blue)}
+.tpo-ds-addrs{flex:1;min-width:0;display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.tpo-ds-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 6px;border-radius:7px;font-size:11px;color:var(--nx-text-secondary);
+  background:color-mix(in srgb,var(--nx-bg-primary) 45%,transparent);border:1px solid var(--nx-glass-border);white-space:nowrap}
+.tpo-ds-chip:hover{color:var(--nx-text-primary);border-color:var(--nx-accent-blue)}
+.tpo-ds-chip b{font-weight:700;font-size:10px;letter-spacing:.04em;color:var(--nx-text-muted)}
+.tpo-ds-chip[data-state="ok"] svg{color:${INK.green}}
+.tpo-ds-chip[data-state="fail"] svg{color:${INK.red}}
+.tpo-ds-qr{display:inline-flex;align-items:center;justify-content:center;width:28px;height:26px;flex-shrink:0;border-radius:7px;color:var(--nx-text-secondary);border:1px solid var(--nx-glass-border)}
+.tpo-ds-qr:hover,.tpo-ds-qr[aria-expanded="true"]{color:var(--nx-text-primary);border-color:var(--nx-accent-blue)}
+.tpo-ds-card{max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain;padding:10px;border-top:1px solid var(--nx-glass-border)}
+`
+
+export function DonateStrip({
+  solAddress = process.env.NEXT_PUBLIC_DONATION_SOL_ADDRESS,
+  btcAddress = process.env.NEXT_PUBLIC_DONATION_BTC_ADDRESS,
+}: DonateCardProps) {
+  const t = useTranslations('openPairs.wallets')
+  const td = useTranslations('openShell.donate')
+  const targets = useMemo(() => donationTargets(solAddress, btcAddress), [solAddress, btcAddress])
+  const [state, setState] = useState<{ chain: DonationChain; ok: boolean } | null>(null)
+  const [open, setOpen] = useState(false)
+  const cardId = useId()
+  const timer = useRef(0)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  if (targets.length === 0) return null
+
+  const onCopy = async (chain: DonationChain, address: string) => {
+    const ok = await copyText(address)
+    setState({ chain, ok })
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setState(null), 2400)
+  }
+
+  return (
+    <div className="tpo-ds" data-testid="donate-strip">
+      <style>{STRIP_CSS}</style>
+      <div className="tpo-ds-row">
+        <span className="tpo-ds-title"><Heart size={12} aria-hidden />{t('title')}</span>
+        <span className="tpo-ds-addrs">
+          {targets.map((x) => {
+            const chain = x.chain === 'sol' ? td('chainSol') : td('chainBtc')
+            const st = state?.chain === x.chain ? (state.ok ? 'ok' : 'fail') : undefined
+            return (
+              <button
+                key={x.chain}
+                type="button"
+                className="tpo-ds-chip tpo-btn"
+                data-state={st}
+                data-chain={x.chain}
+                onClick={() => void onCopy(x.chain, x.address)}
+                aria-label={t('copy', { chain })}
+                title={`${t('copy', { chain })}: ${x.address}`}
+              >
+                <b>{x.chain.toUpperCase()}</b>
+                <span className="tpo-mono font-mono">{shortAddress(x.address)}</span>
+                {st === 'ok' ? <Check size={12} aria-hidden /> : <Copy size={12} aria-hidden />}
+              </button>
+            )
+          })}
+        </span>
+        <button
+          type="button"
+          className="tpo-ds-qr tpo-btn"
+          aria-expanded={open}
+          aria-controls={cardId}
+          aria-label={open ? t('hideQr') : t('showQr')}
+          title={open ? t('hideQr') : t('showQr')}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <QrCode size={14} aria-hidden />
+        </button>
+      </div>
+      <span className="tpo-sr" aria-live="polite">{state ? (state.ok ? t('copied') : t('copyFailed')) : ''}</span>
+      {open ? (
+        <div id={cardId} className="tpo-ds-card">
+          <DonateCard solAddress={solAddress} btcAddress={btcAddress} />
+        </div>
+      ) : null}
     </div>
   )
 }

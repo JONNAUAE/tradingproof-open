@@ -25,6 +25,8 @@ export interface CgTrade {
   qty: number
   /** Trade size in US$. */
   usd: number
+  /** Address of the token on the other side of the swap (what was paid or received). */
+  counter?: string
 }
 
 /** One OHLCV bar: open time in ms, volume in US$. */
@@ -90,10 +92,11 @@ export function parseTrades(body: unknown, token: string, pool?: string): { trad
     let side: 'buy' | 'sell'
     let qty: number
     let unitUsd: number
+    let counter: unknown
     if (sameAddress(a.to_token_address, token)) {
-      side = 'buy'; qty = num(a.to_token_amount); unitUsd = num(a.price_to_in_usd)
+      side = 'buy'; qty = num(a.to_token_amount); unitUsd = num(a.price_to_in_usd); counter = a.from_token_address
     } else if (sameAddress(a.from_token_address, token)) {
-      side = 'sell'; qty = num(a.from_token_amount); unitUsd = num(a.price_from_in_usd)
+      side = 'sell'; qty = num(a.from_token_amount); unitUsd = num(a.price_from_in_usd); counter = a.to_token_address
     } else continue
     if (!pos(qty)) continue
     const vol = num(a.volume_in_usd)
@@ -105,6 +108,7 @@ export function parseTrades(body: unknown, token: string, pool?: string): { trad
       id: typeof rawId === 'string' && rawId !== '' ? rawId : `${txHash}:${poolAddr}:${side}:${qty}`,
       pool: poolAddr, txHash, timeMs, side, price, qty,
       usd: pos(vol) ? vol : price * qty,
+      ...(typeof counter === 'string' && counter !== '' ? { counter } : {}),
     })
   }
   out.sort((x, y) => x.timeMs - y.timeMs)

@@ -16,6 +16,7 @@ import { fmtClock, fmtNum, fmtSigned, fmtUsd, ofLocaleOf, priceDigits, type OfLo
 import { ofUnitFor } from '../xray/XrayLayer';
 import { OF2_PHONE_LEGEND_VAR } from '@/lib/frame/layout';
 import { frame0212Enabled } from '@/lib/frame/frame0212';
+import { fmtUsdCompact, useSessionUsd } from '@/open/bar/sessionUsd';
 const FOLD_KEY = 'tradingproof_of2_reading_v1';
 const foldListeners = new Set<() => void>();
 export function readFold(): boolean {
@@ -73,12 +74,31 @@ export interface ReadingViewProps {
     zone: string;
     folded: boolean;
 }
-export function OrderFlow2HeaderView({ summary: s, spec, symbol, locale, timeframe, zone, folded: isFolded, onToggle, plan }: ReadingViewProps & {
+function SessionUsdCell({ usd, locale }: {
+    usd: {
+        buyUsd: number;
+        sellUsd: number;
+    };
+    locale: OfLocale;
+}) {
+    const t = useTranslations('openBar');
+    return (<div className="grid grid-cols-[auto_auto] items-baseline gap-x-1.5 gap-y-0 text-[11px] leading-[1.25] whitespace-nowrap" data-of2-usd title={t('usdHelp')} aria-label={t('usdLabel')}>
+      <span className="text-[var(--nx-text-muted)]">{t('buys')}</span>
+      <b className="font-mono font-semibold tabular-nums text-right text-[var(--nx-accent-green)]">{fmtUsdCompact(usd.buyUsd, locale)}</b>
+      <span className="text-[var(--nx-text-muted)]">{t('sells')}</span>
+      <b className="font-mono font-semibold tabular-nums text-right text-[var(--nx-accent-red)]">{fmtUsdCompact(usd.sellUsd, locale)}</b>
+    </div>);
+}
+export function OrderFlow2HeaderView({ summary: s, spec, symbol, locale, timeframe, zone, folded: isFolded, onToggle, plan, usd }: ReadingViewProps & {
     onToggle: () => void;
     plan?: {
         tier: unknown;
         onUpgrade: (feature: UpgradeFeature) => void;
     };
+    usd?: {
+        buyUsd: number;
+        sellUsd: number;
+    } | null;
 }) {
     const t = useTranslations('orderflow2');
     const digits = priceDigits(spec.bin, spec.tick);
@@ -118,6 +138,7 @@ export function OrderFlow2HeaderView({ summary: s, spec, symbol, locale, timefra
               {fmtSigned(s.delta, locale)} {unit}
             </strong>
           </div>
+          {usd && <SessionUsdCell usd={usd} locale={locale}/>}
         </div>)}
       
       {!isFolded && plan && <Of2PlanChip tier={plan.tier} onUpgrade={plan.onUpgrade}/>}
@@ -132,9 +153,10 @@ export function OrderFlow2Header() {
     const zone = useChartStore(selectChartLabelZone);
     const { symbol, spec, visible, summary, isFolded, tier, openUpgrade, tapeOnly } = useReadingState();
     const toggle = useCallback(() => setFolded(!getFold()), []);
+    const usd = useSessionUsd(summary.symbol);
     if (!visible || !spec)
         return null;
-    return <OrderFlow2HeaderView summary={summary} spec={spec} symbol={symbol} locale={locale} timeframe={timeframe} zone={zone} folded={isFolded} onToggle={toggle} plan={tapeOnly ? undefined : { tier, onUpgrade: openUpgrade }}/>;
+    return <OrderFlow2HeaderView summary={summary} spec={spec} symbol={symbol} locale={locale} timeframe={timeframe} zone={zone} folded={isFolded} onToggle={toggle} plan={tapeOnly ? undefined : { tier, onUpgrade: openUpgrade }} usd={summary.hasData ? usd : null}/>;
 }
 export function OrderFlow2LegendView({ summary: s, symbol, locale, folded: isFolded, onToggle, plan }: Pick<ReadingViewProps, 'summary' | 'symbol' | 'locale' | 'folded'> & {
     onToggle: () => void;

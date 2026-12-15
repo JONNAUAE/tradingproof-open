@@ -1,0 +1,9 @@
+{
+  "usdLabel": "Sesión en US$",
+  "usdHelp": "Compras y ventas de las velas que se ven: volumen comprador × cierre y volumen vendedor × cierre.",
+  "buys": "Compras",
+  "sells": "Ventas",
+  "dataBy": "Datos de",
+  "appMenu": "Más opciones de la app",
+  "dockCoin": "Moneda"
+}

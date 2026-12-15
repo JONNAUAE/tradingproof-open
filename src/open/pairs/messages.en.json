@@ -1,0 +1,28 @@
+{
+  "pair": {
+    "groupLabel": "Pair stablecoin",
+    "switchTo": "Show {pair}",
+    "noPools": "{pair} does not exist: CoinGecko lists no {token} pools against {quote}.",
+    "noPoolsShort": "No {quote} pools",
+    "loading": "Looking for pools…",
+    "pools": "{count, plural, one {# pool} other {# pools}}",
+    "poolsTitle": "Pools that feed the {pair} order flow",
+    "morePools": "+{count} more",
+    "switched": "{wanted} has no pools: showing {shown}."
+  },
+  "sort": {
+    "label": "Sort by 24 h volume",
+    "rank": "Ranking",
+    "desc": "Most traded",
+    "asc": "Least traded",
+    "hint": "Change the order: {next}"
+  },
+  "wallets": {
+    "title": "Support the project",
+    "copy": "Copy the {chain} address",
+    "copied": "Copied",
+    "copyFailed": "Could not copy",
+    "showQr": "Show QR and wallet link",
+    "hideQr": "Hide QR"
+  }
+}

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { decodeOpenSymbol } from '@/open/symbols'
 import {
   coinCandidates, isExcludedTrendingToken, pickCandidate, poolsToItems, readCoinMarkets, readMultiLiquidity,
-  readNetworks, readPoolsPage, readTokenAsset, topList, trendingList,
+  nativeCoinFor, readNetworks, readPoolsPage, readTokenAsset, topList, trendingList,
 } from './markets'
 import { fakeClient } from './testkit'
 
@@ -61,7 +61,7 @@ describe('top 100 mapping', () => {
     expect([...readMultiLiquidity({ data: [{ attributes: { address: '0xAbC', total_reserve_in_usd: '12.5' } }] })]).toEqual([['0xabc', 12.5]])
   })
 
-  test('topList: BTC → on-chain wrapped token, XRP → CG_ coin', async () => {
+  test('topList: BTC → BTC/USDT pair of the on-chain wrapped token, XRP → CG_ coin', async () => {
     const client = fakeClient([
       ['/coins/markets', [
         { id: 'bitcoin', symbol: 'btc', name: 'Bitcoin', image: 'i', current_price: 90_000, market_cap: 1, market_cap_rank: 1, total_volume: 2, price_change_percentage_24h: 1 },
@@ -73,9 +73,10 @@ describe('top 100 mapping', () => {
       [/\/networks\/eth\/tokens\/multi/, { data: [] }],
     ])
     const [btc, xrp] = await topList(client)
-    expect(decodeOpenSymbol(btc.id)).toEqual({ kind: 'onchain', network: 'base', address: '0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf' })
-    expect([btc.ticker, btc.hasOrderFlow, btc.coinId]).toEqual(['BTC', true, 'bitcoin'])
+    expect(decodeOpenSymbol(btc.id)).toEqual({ kind: 'onchain', network: 'base', address: '0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf', quote: 'USDT' })
+    expect([btc.ticker, btc.baseTicker, btc.quote, btc.hasOrderFlow, btc.coinId]).toEqual(['BTC/USDT', 'BTC', 'USDT', true, 'bitcoin'])
     expect(decodeOpenSymbol(xrp.id)).toEqual({ kind: 'coin', coinId: 'ripple' })
+    expect([xrp.ticker, xrp.quote]).toEqual(['XRP', undefined])
     expect(xrp.hasOrderFlow).toBe(false)
   })
 })
@@ -91,5 +92,20 @@ describe('readers', () => {
       included: [{ attributes: { price_change_percentage: { h24: '-3.5' } } }],
     }, 'solana', 'MEME1')!
     expect([item.ticker, item.priceUsd, item.change24hPct, item.liquidityUsd, item.marketCapUsd, item.coinId]).toEqual(['MM', 0.1, -3.5, 5, 9, 'meme'])
+  })
+})
+
+describe("wrapped tokens read as their coin", () => {
+  test("WBTC on Ethereum maps to bitcoin; an unknown token maps to nothing", () => {
+    expect(nativeCoinFor("eth", "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599")).toBe("bitcoin")
+    expect(nativeCoinFor("solana", "So11111111111111111111111111111111111111112")).toBe("solana")
+    expect(nativeCoinFor("eth", "0x0000000000000000000000000000000000000001")).toBeNull()
+  })
+  test("readTokenAsset labels WBTC as BTC with the bitcoin coin id", () => {
+    const body = { data: { attributes: { symbol: "WBTC", name: "Wrapped BTC", coingecko_coin_id: "wrapped-bitcoin", price_usd: "44000" } } }
+    const item = readTokenAsset(body, "eth", "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599")
+    expect(item?.ticker).toBe("BTC")
+    expect(item?.name).toBe("Bitcoin")
+    expect(item?.coinId).toBe("bitcoin")
   })
 })

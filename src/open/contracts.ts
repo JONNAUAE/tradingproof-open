@@ -36,7 +36,29 @@ export interface MarketItem {
   rank: number | null
   /** True when the chart can draw order flow (on-chain trades available). */
   hasOrderFlow: boolean
+  /** Pair quote of `id` (on-chain pairs only, src/open/symbols.ts). Absent = every pool. */
+  quote?: PairQuote | null
+  /** Ticker without the quote ("BTC" of "BTC/USDT"); pairs only. */
+  baseTicker?: string
+  /** Pools per quote; filled by GET /api/open/asset for on-chain ids. */
+  pairs?: PairAvailability
 }
+
+// ─── Pairs (on-chain token vs. a US dollar stablecoin) ───────────────
+export type PairQuote = 'USDT' | 'USDC'
+
+export interface PairPool {
+  address: string
+  /** CoinGecko pool name, e.g. "WBTC / USDT 0.05%". */
+  name: string
+  liquidityUsd: number
+  volume24hUsd: number
+  /** Address of the stablecoin side; in a 3-token pool only swaps against it count. */
+  quoteToken?: string
+}
+
+/** The token's pools whose other side is each stablecoin (empty ⇒ that pair does not exist). */
+export type PairAvailability = Record<PairQuote, PairPool[]>
 
 export interface MarketsResponse {
   list: MarketList

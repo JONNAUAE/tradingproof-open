@@ -18,6 +18,8 @@ import { applyTapeExtremes, cleanWicks, minuteExtremes } from './ohlcvClean'
 import { parseOhlcv, type Bar } from './parse'
 import { tapeBar } from './footprint'
 import { readTape, tokenPools } from './tape'
+import { pairPools, pairTrades } from './pairs'
+import type { PairPool, PairQuote } from '@/open/contracts'
 import {
   NATIVE_TF, aggregateBars, bucketStart, fillGaps, nativeFor, nextBucketStart, pointsToBars, tfMs, type TimeframeId,
 } from './timeframes'
@@ -93,14 +95,20 @@ export function withLiveTail(bars: Bar[], live: Bar | null): Bar[] {
 
 // ─── On-chain ────────────────────────────────────────────────────────
 
-interface OhlcvSource { path: string }
+interface OhlcvSource { path: string; pool: boolean; pairPools: PairPool[] | null }
 
-async function ohlcvSource(client: CgClient, network: string, address: string): Promise<OhlcvSource | null> {
+async function ohlcvSource(client: CgClient, network: string, address: string, quote: PairQuote | null): Promise<OhlcvSource | null> {
   const enc = encodeURIComponent
-  if (client.tokenLevel()) return { path: `/networks/${enc(network)}/tokens/${enc(address)}/ohlcv` }
+  if (quote) {
+    // A pair: history of its most liquid pool (token-level OHLCV would mix every pool).
+    const feeding = (await pairPools(client, network, address)).pools[quote]
+    const pool = feeding[0]?.address
+    return pool ? { path: `/networks/${enc(network)}/pools/${enc(pool)}/ohlcv`, pool: true, pairPools: feeding } : null
+  }
+  if (client.tokenLevel()) return { path: `/networks/${enc(network)}/tokens/${enc(address)}/ohlcv`, pool: false, pairPools: null }
   const pools = await tokenPools(client, network, address)
   const pool = pools[0]?.address
-  return pool ? { path: `/networks/${enc(network)}/pools/${enc(pool)}/ohlcv` } : null
+  return pool ? { path: `/networks/${enc(network)}/pools/${enc(pool)}/ohlcv`, pool: true, pairPools: null } : null
 }
 
 /** Native bars, newest `count` before `beforeMs` (exclusive), ASC. At most two pages. */
@@ -116,7 +124,7 @@ async function nativeBars(
     // Head polls share one cache entry: the page size is rounded up.
     const limit = head && page === 0 ? Math.min(NATIVE_PAGE_MAX, Math.max(100, Math.ceil(remaining / 100) * 100)) : Math.min(NATIVE_PAGE_MAX, remaining)
     const qs = new URLSearchParams({ aggregate: String(n.aggregate), limit: String(limit), currency: 'usd' })
-    if (!client.tokenLevel()) qs.set('token', address)
+    if (src.pool) qs.set('token', address)
     if (cursor !== undefined) qs.set('before_timestamp', String(Math.floor((cursor - 1) / 1000)))
     // The head's last bars are refreshed from the tape, so the OHLCV head can be cached a while.
     const minuteTtl = client.plan() === 'pro' ? 20_000 : 60_000
@@ -139,7 +147,7 @@ export async function onchainCandles(
   opts: { tapeWaitMs?: number } = {},
 ): Promise<CandlesBody> {
   const head = q.before === undefined
-  const src = await ohlcvSource(client, sym.network, sym.address)
+  const src = await ohlcvSource(client, sym.network, sym.address, sym.quote ?? null)
   if (!src) return unavailableBody(symbolId, tf, 'no_pool')
   const { native, perBucket } = nativeFor(tf)
   // One spare bucket: the oldest built bucket can start mid-way.
@@ -148,9 +156,10 @@ export async function onchainCandles(
   let bars = cleanWicks(raw)
   if (head) {
     try {
-      const tape = await within(readTape(client, sym.network, sym.address, nowMs), opts.tapeWaitMs ?? TAPE_WAIT_MS)
+      const tape = await within(readTape(client, sym.network, sym.address, nowMs, src.pairPools?.[0]?.address ?? null), opts.tapeWaitMs ?? TAPE_WAIT_MS)
       if (tape && tape.trades.length > 0 && tape.coverageFrom !== null) {
-        const covered = tape.trades.filter((t) => t.timeMs >= tape.coverageFrom!)
+        const trades = src.pairPools ? pairTrades(tape.trades, src.pairPools) : tape.trades
+        const covered = trades.filter((t) => t.timeMs >= tape.coverageFrom!)
         bars = applyTapeExtremes(bars, tfMs(native), minuteExtremes(covered), nowMs)
         const start = bucketStart(native, nowMs)
         const live = tapeBar(covered, start, nextBucketStart(native, start))

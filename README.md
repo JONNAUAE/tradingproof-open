@@ -19,17 +19,19 @@ Built for the CoinGecko hackathon — track **Analytics, Data & Media**.
 | --- | --- |
 | ![Chart with footprint, bubbles and volume profile](docs/screenshots/chart-orderflow.png) | ![Estimated liquidation heatmap](docs/screenshots/liquidation-heatmap.png) |
 | **Markets on a phone** | **MCP code panel** |
-| ![Trending Solana memes and Top 100 on a phone](docs/screenshots/markets-mobile.png) | ![Indicator created by an AI assistant through MCP](docs/screenshots/mcp-code-panel.png) |
+| ![Coin tab: fundamentals and CoinGecko news of the coin on the chart](docs/screenshots/coin-tab.png) | ![Indicator created by an AI assistant through MCP](docs/screenshots/mcp-code-panel.png) |
+| ![Trending Solana memes, Top 100 pairs and the donation strip on a phone](docs/screenshots/markets-mobile.png) | |
 
 ## Features
 
-- **The real TradingProof chart** — candles, drag, zoom, pinch, double tap, drawing tools and technical indicators. Spanish and English, dark and light themes, designed first for a 375 px phone.
-- **Live order flow (~3 s)** — footprint (X-ray inside each candle) with imbalances, large-trade bubbles, volume profile and value area, sessions with HVN/LVN, delta and CVD. Built from on-chain trades of every pool of the token, with off-market prints filtered out.
-- **Assets** — the 100 trending Solana meme tokens, the CoinGecko Top 100 and a search box. Tokens with an **OF** badge have order flow.
+- **The real TradingProof chart** — candles, drag, zoom, pinch, double tap, drawing tools and technical indicators, edge to edge under one top bar. Spanish and English, dark and light themes, designed first for a 375 px phone.
+- **Live order flow (~3 s)** — footprint (X-ray inside each candle) with imbalances, large-trade bubbles, volume profile and value area, sessions with HVN/LVN, delta and CVD. Built from on-chain trades of every pool of the token, with off-market prints filtered out. For a pair such as BTC/USDT only the pools of that pair count, so a buy is the stablecoin going in; the top bar shows the session's buys and sells in US$.
+- **Assets** — the 100 trending Solana meme tokens, the CoinGecko Top 100 as tradable pairs (BTC/USDT, one click to BTC/USDC) and a search box, sortable by 24 h volume (most and least traded). Tokens with an **OF** badge have order flow.
+- **Coin tab** — fundamentals of the coin on the chart (market cap, FDV, volume, supply, all-time high and low, categories) and its latest news from CoinGecko.
 - **Estimated liquidation heatmap** — BTC, ETH, SOL, BNB and XRP, modelled from CoinGecko derivatives data (open interest, prices and venues). It is an estimate, labelled as such in the app.
 - **MCP server + code panel** — connect Claude, ChatGPT or any MCP client; the assistant writes TradingProof formulas over the order flow and the code panel draws them.
 - **Pro preview** — TradingProof Pro features shown blurred with a link to tradingproof.ai.
-- **Donations** — Solana and Bitcoin donation addresses with QR codes generated in the browser (the project's addresses by default; a fork can set its own).
+- **Donations** — a small strip under the market list with the Solana and Bitcoin addresses, copy buttons and QR codes generated in the browser (the project's addresses by default; a fork can set its own).
 
 ## Run it locally
 
@@ -72,17 +74,19 @@ All calls are made **server-side** by one client (`src/server/cg/client.ts`) fro
 | `GET /onchain/networks/{network}/tokens/{address}?include=top_pools` | One asset by id (shared links). |
 | `GET /onchain/networks/{network}/tokens/{address}/ohlcv/{minute\|hour\|day}` (`aggregate`, `before_timestamp`) | Candles of on-chain tokens across all pools, paged back in time; off-market wicks cut. |
 | `GET /onchain/networks/{network}/tokens/{address}/trades` (cursor) | The trade tape behind footprint, bubbles, profile, sessions, delta and CVD — every pool of the token, off-market prints filtered; refreshed every ~2–3 s while a chart is open, shared through the server cache. |
-| `GET /onchain/networks/{network}/tokens/{address}/pools` | The token's pools (order flow scope). |
+| `GET /onchain/networks/{network}/tokens/{address}/pools?include=base_token,quote_token` | The token's pools and the token on each side: the order flow scope and the USDT / USDC pairs. |
+| `GET /coins/{id}` (no tickers, community or developer data) | Coin tab: market cap, FDV, volume, supply, all-time high and low, categories. |
+| `GET /news?coin_id={id}` | Coin tab: the latest news about the coin. |
 | `GET /coins/{id}/ohlc/range` and `GET /coins/{id}/market_chart(/range)` | Candles of coins without a usable on-chain token (candles only, no order flow). |
 | `GET /derivatives/exchanges/{id}?include_tickers=all` (Binance Futures, Bybit, OKX, Gate, Bitget), `GET /coins/{id}/ohlc` and `GET /coins/{id}/market_chart` | Open interest, funding, prices and volume for the estimated liquidation heatmap. |
 
-The public app attributes the data with a visible **Data by CoinGecko** link in the header.
+The public app attributes the data with a visible **Data by CoinGecko** link and the CoinGecko logo in the top bar.
 
 ## How Solana is used
 
 - **Order flow from Solana DEX trades.** The «Trending» list is made of Solana meme tokens; their order flow is rebuilt from on-chain swaps across every Solana pool of the token (Raydium, Orca, Meteora, Pump.fun AMM and others indexed by CoinGecko), with off-market prints filtered out.
 - **SOL in the liquidation heatmap.** SOL is one of the five assets with an estimated liquidation heatmap.
-- **Donations on Solana.** The «Support the project» tab shows the project's Solana address (or the deployer's, from `NEXT_PUBLIC_DONATION_SOL_ADDRESS`) with a [Solana Pay](https://solanapay.com) style `solana:` link and a QR code drawn in the browser — no third-party QR service.
+- **Donations on Solana.** The donation strip under the market list shows the project's Solana address (or the deployer's, from `NEXT_PUBLIC_DONATION_SOL_ADDRESS`) with a [Solana Pay](https://solanapay.com) style `solana:` link and a QR code drawn in the browser — no third-party QR service.
 
 ## What is new since December 1
 
@@ -92,7 +96,7 @@ The TradingProof chart engine existed before the hackathon as private code insid
 - **Order flow for any CoinGecko token**, rebuilt from on-chain trades across all of its pools.
 - The **estimated liquidation heatmap** from CoinGecko derivatives data.
 - The **MCP server** and the code panel, so any AI assistant can create indicators over the order flow.
-- The market lists (trending Solana memes, Top 100, search), the Pro preview, the donation wallet and this documentation.
+- The market lists (trending Solana memes, the Top 100 as USDT / USDC pairs, search, sorting by volume), the Coin tab with fundamentals and news, the Pro preview, the donation wallet and this documentation.
 
 ## Architecture
 
@@ -147,7 +151,7 @@ TradingProof Open is licensed under the [Apache License 2.0](LICENSE), with the 
 
 ## Support the project
 
-TradingProof Open is free. If it is useful to you, a donation helps keep the public demo and its data costs running. These are the project's addresses; the «Support the project» tab in the app shows the same ones, with copy buttons and wallet links.
+TradingProof Open is free. If it is useful to you, a donation helps keep the public demo and its data costs running. These are the project's addresses; the strip under the market list in the app shows the same ones, with copy buttons and wallet links.
 
 | Solana | Bitcoin |
 | :---: | :---: |

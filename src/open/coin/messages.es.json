@@ -1,0 +1,43 @@
+{
+  "title": "Moneda",
+  "regionLabel": "Fundamentales y noticias de la moneda",
+  "fundamentals": "Fundamentales",
+  "news": "Noticias",
+  "rank": "Puesto #{rank}",
+  "marketCap": "Capitalización",
+  "fdv": "Valoración totalmente diluida",
+  "volume24h": "Volumen 24 h",
+  "circulating": "Suministro circulante",
+  "totalSupply": "Suministro total",
+  "maxSupply": "Suministro máximo",
+  "noMaxSupply": "Sin tope",
+  "circulatingShare": "{pct} % del suministro",
+  "ath": "Máximo histórico",
+  "atl": "Mínimo histórico",
+  "fromAth": "{pct} desde el máximo",
+  "fromAtl": "{pct} desde el mínimo",
+  "price": "Precio",
+  "liquidity": "Liquidez",
+  "categories": "Categorías",
+  "source": "Datos: CoinGecko",
+  "newTab": "se abre en una pestaña nueva",
+  "loading": "Cargando datos de la moneda…",
+  "retry": "Reintentar",
+  "retryIn": "Reintentar en {seconds} s",
+  "empty": {
+    "noAsset": "Elige un activo para ver sus fundamentales y noticias.",
+    "onchainTitle": "Sin ficha en CoinGecko",
+    "onchainBody": "Este token solo cotiza on-chain, así que no tiene página de moneda en CoinGecko. Abajo: lo que informan sus pools.",
+    "noNews": "No hay noticias recientes de esta moneda.",
+    "onchainNews": "Las noticias solo están disponibles para monedas listadas en CoinGecko.",
+    "newsFailed": "No se pudieron cargar las noticias ahora."
+  },
+  "errors": {
+    "title": "Datos de la moneda no disponibles",
+    "rate_limited": "Demasiadas solicitudes a CoinGecko en este momento. Los datos vuelven en un instante.",
+    "not_found": "CoinGecko no conoce este activo.",
+    "unsupported": "La pestaña Moneda no admite este id de activo.",
+    "upstream": "CoinGecko no respondió. Vuelve a intentarlo en unos segundos.",
+    "network": "Sin conexión con el servidor. Revisa tu red y reintenta."
+  }
+}

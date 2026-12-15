@@ -104,12 +104,11 @@ async function fetchPage(client: CgClient, network: string, address: string, sco
   return parseTrades(body, address, pool ?? undefined)
 }
 
-async function refresh(client: CgClient, network: string, address: string, tape: Tape, nowMs: number): Promise<void> {
+async function refresh(client: CgClient, network: string, address: string, tape: Tape, nowMs: number, poolHint: string | null): Promise<void> {
   const ttl = liveTtlMs(client)
   let pool: string | null = null
   if (tape.scope === 'pool') {
-    const pools = await tokenPools(client, network, address)
-    pool = pools[0]?.address ?? null
+    pool = poolHint ?? (await tokenPools(client, network, address))[0]?.address ?? null
     if (!pool) return
   }
   const head = await fetchPage(client, network, address, tape.scope, pool, null, ttl)
@@ -136,9 +135,14 @@ async function refresh(client: CgClient, network: string, address: string, tape:
   mergePage(tape, head.trades, nowMs)
 }
 
-/** Brings the token's tape up to date (shared by concurrent callers) and returns the accepted view. */
-export async function readTape(client: CgClient, network: string, address: string, nowMs = Date.now()): Promise<TapeView> {
-  const key = keyOf(network, address)
+/**
+ * Brings the token's tape up to date (shared by concurrent callers) and returns the accepted view.
+ * `poolHint` (pairs): without token-level trades, read this pool instead of the most liquid one.
+ * With token-level trades the hint is ignored: one tape per token serves every pair.
+ */
+export async function readTape(client: CgClient, network: string, address: string, nowMs = Date.now(), poolHint: string | null = null): Promise<TapeView> {
+  const hint = client.tokenLevel() ? null : poolHint
+  const key = hint ? `${keyOf(network, address)}|${hint}` : keyOf(network, address)
   const scope: 'token' | 'pool' = client.tokenLevel() ? 'token' : 'pool'
   let tape = tapes.get(key)
   if (!tape || tape.scope !== scope) {
@@ -157,7 +161,7 @@ export async function readTape(client: CgClient, network: string, address: strin
   if (!tape.refreshing && (nowMs - tape.lastPoll >= liveTtlMs(client) || !tape.seeded)) {
     const t = tape
     t.lastPoll = nowMs
-    t.refreshing = refresh(client, network, address, t, nowMs).finally(() => { t.refreshing = null })
+    t.refreshing = refresh(client, network, address, t, nowMs, hint).finally(() => { t.refreshing = null })
   }
   if (tape.refreshing) {
     try {

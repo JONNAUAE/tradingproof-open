@@ -32,7 +32,7 @@ export async function GET(req: Request): Promise<Response> {
     return jsonError(400, w.error, w.error === 'range_too_long' ? 'the window can be at most 24 hours' : 'from and to are epoch ms with from < to')
   }
   try {
-    const body = await orderflowBody(getCgClient(), rawSymbol.trim().toUpperCase(), sym.network, sym.address, { ...w, ...(bin.value !== undefined ? { bin: bin.value } : {}) }, now)
+    const body = await orderflowBody(getCgClient(), rawSymbol.trim().toUpperCase(), sym.network, sym.address, { ...w, ...(bin.value !== undefined ? { bin: bin.value } : {}) }, now, sym.quote ?? null)
     return json(body, w.to >= now - LIVE_EDGE_MS ? CACHE.live : CACHE.history)
   } catch (err) {
     const f = upstreamFailure(err)

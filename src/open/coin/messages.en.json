@@ -1,0 +1,43 @@
+{
+  "title": "Coin",
+  "regionLabel": "Coin fundamentals and news",
+  "fundamentals": "Fundamentals",
+  "news": "News",
+  "rank": "Rank #{rank}",
+  "marketCap": "Market cap",
+  "fdv": "Fully diluted value",
+  "volume24h": "Volume 24 h",
+  "circulating": "Circulating supply",
+  "totalSupply": "Total supply",
+  "maxSupply": "Max supply",
+  "noMaxSupply": "No cap",
+  "circulatingShare": "{pct}% of supply",
+  "ath": "All-time high",
+  "atl": "All-time low",
+  "fromAth": "{pct} from ATH",
+  "fromAtl": "{pct} from ATL",
+  "price": "Price",
+  "liquidity": "Liquidity",
+  "categories": "Categories",
+  "source": "Data: CoinGecko",
+  "newTab": "opens in a new tab",
+  "loading": "Loading coin data…",
+  "retry": "Retry",
+  "retryIn": "Retry in {seconds} s",
+  "empty": {
+    "noAsset": "Pick an asset to see its fundamentals and news.",
+    "onchainTitle": "Not listed on CoinGecko",
+    "onchainBody": "This token only trades on-chain, so it has no CoinGecko coin page. Below: what its pools report.",
+    "noNews": "No recent news for this coin.",
+    "onchainNews": "News is only available for coins listed on CoinGecko.",
+    "newsFailed": "News could not be loaded right now."
+  },
+  "errors": {
+    "title": "Coin data unavailable",
+    "rate_limited": "Too many requests to CoinGecko right now. The data comes back in a moment.",
+    "not_found": "CoinGecko does not know this asset.",
+    "unsupported": "This asset id is not supported by the Coin tab.",
+    "upstream": "CoinGecko did not answer. Try again in a few seconds.",
+    "network": "No connection to the server. Check your network and retry."
+  }
+}
