@@ -225,12 +225,14 @@ export function DonateCard({
 
 const STRIP_CSS = `${BASE_CSS}
 .tpo-ds{flex-shrink:0;display:flex;flex-direction:column;border-top:1px solid var(--nx-glass-border);background:var(--nx-glass-bg-strong);min-height:0}
-.tpo-ds-row{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 10px;min-width:0}
+.tpo-ds-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px 4px 10px;min-width:0}
 .tpo-ds-title{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;font-size:10.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--nx-text-muted)}
 .tpo-ds-title svg{color:var(--nx-accent-blue)}
-.tpo-ds-addrs{flex:1;min-width:0;display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.tpo-ds-addrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 8px 8px 10px}
 .tpo-ds-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 6px;border-radius:7px;font-size:11px;color:var(--nx-text-secondary);
-  background:color-mix(in srgb,var(--nx-bg-primary) 45%,transparent);border:1px solid var(--nx-glass-border);white-space:nowrap}
+  background:color-mix(in srgb,var(--nx-bg-primary) 45%,transparent);border:1px solid var(--nx-glass-border);white-space:nowrap;width:100%;min-width:0}
+.tpo-ds-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tpo-ds-chip svg{margin-left:auto;flex-shrink:0}
 .tpo-ds-chip:hover{color:var(--nx-text-primary);border-color:var(--nx-accent-blue)}
 .tpo-ds-chip b{font-weight:700;font-size:10px;letter-spacing:.04em;color:var(--nx-text-muted)}
 .tpo-ds-chip[data-state="ok"] svg{color:${INK.green}}
@@ -264,9 +266,21 @@ export function DonateStrip({
   return (
     <div className="tpo-ds" data-testid="donate-strip">
       <style>{STRIP_CSS}</style>
-      <div className="tpo-ds-row">
+      <div className="tpo-ds-head">
         <span className="tpo-ds-title"><Heart size={12} aria-hidden />{t('title')}</span>
-        <span className="tpo-ds-addrs">
+        <button
+          type="button"
+          className="tpo-ds-qr tpo-btn"
+          aria-expanded={open}
+          aria-controls={cardId}
+          aria-label={open ? t('hideQr') : t('showQr')}
+          title={open ? t('hideQr') : t('showQr')}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <QrCode size={14} aria-hidden />
+        </button>
+      </div>
+      <div className="tpo-ds-addrs">
           {targets.map((x) => {
             const chain = x.chain === 'sol' ? td('chainSol') : td('chainBtc')
             const st = state?.chain === x.chain ? (state.ok ? 'ok' : 'fail') : undefined
@@ -287,18 +301,6 @@ export function DonateStrip({
               </button>
             )
           })}
-        </span>
-        <button
-          type="button"
-          className="tpo-ds-qr tpo-btn"
-          aria-expanded={open}
-          aria-controls={cardId}
-          aria-label={open ? t('hideQr') : t('showQr')}
-          title={open ? t('hideQr') : t('showQr')}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <QrCode size={14} aria-hidden />
-        </button>
       </div>
       <span className="tpo-sr" aria-live="polite">{state ? (state.ok ? t('copied') : t('copyFailed')) : ''}</span>
       {open ? (
