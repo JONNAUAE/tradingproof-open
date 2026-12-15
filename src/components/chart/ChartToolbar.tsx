@@ -42,6 +42,7 @@ import { useActivePane, useActivePaneChart } from '@/hooks/useActivePane';
 import { TimeframeBar } from '@/components/timeframes/TimeframeBar';
 import { CompareButton, COMPARE_OPEN_EVENT } from '@/components/compare/CompareButton';
 import { OrderFlow2Slot } from '@/components/orderflow2/OrderFlow2Slot';
+import { PhoneTimeframePicker, PhoneOrderFlowButton } from './PhoneBarControls';
 import { useToolbarFit } from '@/hooks/useToolbarFit';
 import { TB_FLUID_ATTR, TB_RIGHT_ATTR, TB_SENTINEL_ATTR, TOOLBAR_LABEL_TIER_OF as TIER } from '@/lib/frame/toolbarFit';
 import { openRailPanel, toggleRailPanel } from '@/lib/frame/railPanels';
@@ -351,7 +352,9 @@ export function ChartToolbar({ onMobileWatchlistToggle, extraControls, menuExtra
                 : '–'}
         </span>}
         {!phoneSpace && <div className="flex-1 min-w-[4px]"/>}
-        {!phoneSpace && <TimeframeBar variant="mobile" mobileCap={phoneTfCap}/>}
+        
+        {!phoneSpace && <PhoneTimeframePicker />}
+        {!phoneSpace && <PhoneOrderFlowButton />}
         
         {togglesHome && <span ref={togglesRef} data-nx-toggles-slot="" className="flex-shrink-0 flex items-center empty:hidden"/>}
         {extraControls && <div data-ui="top.phone.extra" className="flex-shrink-0 flex items-center">{extraControls}</div>}

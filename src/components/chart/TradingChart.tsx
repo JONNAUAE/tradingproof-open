@@ -95,6 +95,7 @@ import { frame0212Enabled } from '@/lib/frame/frame0212';
 import { DOCK_RANGE_COMPACT, DOCK_RANGE_FULL } from './dockFitClasses';
 import { ChartLegendHeader } from './ChartLegendHeader';
 import { ChartScaleButtons } from './ChartToolbar';
+import { axisLabelFits, axisReserveFrom, NO_AXIS_RESERVE, type AxisReserve } from './axisRow/axisReserve';
 import { useDrawingCursorStore, selectCursorDot } from '@/stores/drawingCursorStore';
 import { useTvDrawingRail } from '@/hooks/useTvDrawingFlags';
 import { useActivePane } from '@/hooks/useActivePane';
@@ -487,6 +488,18 @@ export function TradingChart() {
     const phoneRowReserveRef = useRef(0);
     const phoneRowPanes = useTradingPreviewStore(selectOrderPanelV2Preview) && m2Phone;
     const frame0212 = frame0212Enabled();
+    const axisReserveRef = useRef<AxisReserve>(NO_AXIS_RESERVE);
+    const axisLeftRef = useRef<HTMLDivElement>(null);
+    const axisRightRef = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => {
+        const host = containerRef.current;
+        if (!host)
+            return;
+        const hb = host.getBoundingClientRect();
+        const l = axisLeftRef.current?.getBoundingClientRect();
+        const r = axisRightRef.current?.getBoundingClientRect();
+        axisReserveRef.current = axisReserveFrom(l && l.width > 0 ? l.right - hb.left : null, r && r.width > 0 ? r.left - hb.left : null, host.clientWidth - PRICE_W);
+    });
     const lowLegendFolded = useLowLegendFolded();
     const ohlcEndRef = useRef<{
         key: string;
@@ -2701,6 +2714,8 @@ export function TradingChart() {
                 continue;
             const label = fmtTime(tsAt(i), timeframe);
             const labelW = ctx.measureText(label).width + 6;
+            if (!axisLabelFits(x, labelW, chartW, axisReserveRef.current))
+                continue;
             if (x - lastLabelX < labelW)
                 continue;
             lastLabelX = x;
@@ -4732,6 +4747,8 @@ export function TradingChart() {
     const _ovlLayout = getLayout(size.w, size.h);
     const overlayBottomPad = _ovlLayout.volH + _ovlLayout.subTotal + _ovlLayout.rowPad;
     const inBottomBar = isDesktop && bottomBarEl !== null;
+    const axisRow = !inBottomBar && !m2Phone;
+    const axisRangesFull = size.w >= 640;
     const bottomBar = (node: React.ReactNode): React.ReactNode => inBottomBar && bottomBarEl
         ? createPortal(<BottomBarContext.Provider value={true}>{node}</BottomBarContext.Provider>, bottomBarEl) as unknown as React.ReactNode
         : node;
@@ -4932,7 +4949,12 @@ export function TradingChart() {
       {bottomBar(<>
       
       
-      {size.w > 320 && (m2Phone && !inBottomBar
+      {axisRow && (<div ref={axisLeftRef} data-ui="range.axisLeft" style={{ position: 'absolute', left: 0, bottom: 0, height: TIME_H, zIndex: 90, display: 'flex', alignItems: 'center', paddingLeft: 2 }}>
+          {axisRangesFull
+                    ? (chartData.length > 1 && <BottomBarContext.Provider value={true}><QuickRangeBar onPick={setRangeWindow}/></BottomBarContext.Provider>)
+                    : <QuickRangeDropdown inline onPick={setRangeWindow} bottom={0} viewKey={`${view.start}:${view.end}`} disabled={chartData.length < 2}/>}
+        </div>)}
+      {!axisRow && size.w > 320 && (m2Phone && !inBottomBar
                 ? <QuickRangeDropdown onPick={setRangeWindow} bottom={TIME_H + 4} viewKey={`${view.start}:${view.end}`} disabled={chartData.length < 2}/>
                 : inBottomBar && frame0212
                     ? chartData.length > 1 && <>
@@ -4942,7 +4964,17 @@ export function TradingChart() {
                     : chartData.length > 1 && <QuickRangeBar onPick={setRangeWindow}/>)}
       {inBottomBar && <div className="flex-1" aria-hidden/>}
       
-      <ChartTimezoneClock chartWidth={size.w} timeAxisH={TIME_H} priceAxisW={PRICE_W}/>
+      {!axisRow && <ChartTimezoneClock chartWidth={size.w} timeAxisH={TIME_H} priceAxisW={PRICE_W}/>}
+      {axisRow && (<div ref={axisRightRef} data-ui="range.axisRight" onMouseDown={(e) => e.stopPropagation()} onTouchStart={(e) => e.stopPropagation()} style={{ position: 'absolute', right: 0, bottom: 0, height: TIME_H, zIndex: 92, display: 'flex', alignItems: 'center', gap: 2, paddingRight: 2, background: 'var(--nx-bg-primary)', borderLeft: '1px solid var(--nx-border-muted)' }}>
+          <BottomBarContext.Provider value={true}>
+            <ChartTimezoneClock chartWidth={size.w} timeAxisH={TIME_H} priceAxisW={PRICE_W}/>
+            <div data-ui="range.scale" className="flex items-center gap-0.5">
+              <ChartScaleButtons />
+            </div>
+          </BottomBarContext.Provider>
+          
+          {chartData.length > 1 && <span aria-hidden style={{ width: 24, flexShrink: 0 }}/>}
+        </div>)}
       {inBottomBar && (<div data-ui="range.scale" className="flex items-center gap-0.5">
           
           <ChartScaleButtons />
@@ -4954,7 +4986,9 @@ export function TradingChart() {
                 return (<div onMouseDown={(e) => e.stopPropagation()} onTouchStart={(e) => e.stopPropagation()} onPointerDownCapture={touchFree ? dropTouchFree : undefined} onClickCapture={activePaneBar !== null ? (e) => { if (runPaneCommand(activePaneBar, { kind: 'autoFit' }))
                     e.stopPropagation(); } : undefined} data-nx-m2-float={m2Phone ? 'autofit' : undefined} style={inBottomBar
                         ? { position: 'relative', zIndex: 92, userSelect: 'none' }
-                        : { position: 'absolute', bottom: TIME_H + 6, right: 8, zIndex: 92, userSelect: 'none' }}>
+                        : axisRow
+                            ? { position: 'absolute', bottom: (TIME_H - 22) / 2, right: 3, zIndex: 93, userSelect: 'none' }
+                            : { position: 'absolute', bottom: TIME_H + 6, right: 8, zIndex: 92, userSelect: 'none' }}>
             <style>{`@keyframes nxAutoPulse{0%,100%{box-shadow:0 0 0 0 var(--nx-accent-blue)}50%{box-shadow:0 0 8px 1px var(--nx-accent-blue)}}`}</style>
             <button onClick={() => { setPriceScale(1.0); setViewAnimated(v => ({ ...v, priceOffset: 0 })); }} title={scaleIsManual ? t('chart.autoFit.reset') : t('chart.autoFit.active')} aria-label={t('chart.autoFit.aria')} style={{
                         width: 22, height: 22,
